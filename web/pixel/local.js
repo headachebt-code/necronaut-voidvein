@@ -1,0 +1,1 @@
+const ranking={nick:'Pixel lab',playerId:'local',result:null,score:(s,k,w)=>k*100+s+(w?1000:0)};

@@ -1,0 +1,25 @@
+const assert=require('node:assert/strict'),vm=require('node:vm'),fs=require('node:fs');
+const el=()=>({style:{setProperty(){}},classList:{add(){},remove(){}},setAttribute(){},append(){},insertAdjacentHTML(){},listeners:{},addEventListener(k,fn){this.listeners[k]=fn},getBoundingClientRect(){return {left:0,top:0,width:900,height:700}},setPointerCapture(){},offsetWidth:116,querySelector(){return el()},getContext(){return {setTransform(){}}},clientWidth:900,clientHeight:700});
+const els=new Map();
+let clock=0;const env={performance:{now:()=>clock},console,Math,Set,Map,Int16Array,Int32Array,devicePixelRatio:1,navigator:{maxTouchPoints:0},matchMedia:()=>({matches:false}),localStorage:{getItem(){return null},setItem(){}},document:{getElementById(id){if(!els.has(id))els.set(id,el());return els.get(id)},createElement(){return el()},addEventListener(){}},addEventListener(){},requestAnimationFrame(){}};
+env.window=env;vm.createContext(env);
+vm.runInContext(fs.readFileSync('web/audio.js','utf8'),env);
+vm.runInContext('const ranking={nick:"Test",playerId:"11111111-1111-1111-1111-111111111111",score:(s,k,w)=>k*100+s+(w?1000:0),submit:async()=>({best:{score:100}})};',env);
+vm.runInContext(fs.readFileSync('web/ink.js','utf8'),env);
+vm.runInContext(fs.readFileSync('web/game.js','utf8'),env);
+const run=s=>vm.runInContext(s,env);
+
+run('start();setSanity(game,0);game.depth=59.99;game.ghostAt=Infinity;game.nextPool=Infinity;game.hunter={x:100000,y:100000};game.t=60;mindStep(game,.02)');
+assert.ok(run('game.accepted&&game.changedAt===60&&game.mutations.acceptance===1'));
+run('game.enemies=[{x:850,y:570,hp:100,r:15}];game.p.hp=70;mindStep(game,.02)');
+assert.ok(run('game.effects[0].k==="lash"&&game.effects[0].at===60&&game.lashPose.angle===0&&game.p.hp===72&&game.enemies[0].hp===70'));
+run('game.t=60.1;mindStep(game,.1)');assert.equal(run('game.effects.length'),1);
+run('start()');assert.ok(run('!game.accepted&&!game.changedAt&&!game.lashPose'));
+run('start();globalThis.e={x:1300,y:700,r:17,attackDir:0,special:"charger"};globalThis.paths=enemyAttackPaths(e,game)');
+assert.equal(run('paths.length'),1);assert.ok(run('paths[0].length<116&&paths[0].length>60'));
+run('game.t=80;e.special="spitter";paths=enemyAttackPaths(e,game)');assert.equal(run('paths.length'),3);
+assert.ok(run('paths.every(p=>p.length<531&&p.length>=p.start)'));
+vm.runInContext(fs.readFileSync('web/hero.js','utf8'),env);
+assert.equal(run('mutantFrame("up",true,20).key'),'mut11');assert.equal(run('mutantFrame("left",false,0,false,true).key'),'mut33');assert.equal(run('mutantFrame("left",false,0,false,true).flip'),true);
+assert.ok(fs.existsSync('web/mutant.webp')&&fs.existsSync('web/pixel/mutant.webp'));
+console.log('Mutation asset poses, unlock event, unique lash and cooldown, healing and collision-clipped attack paths passed');

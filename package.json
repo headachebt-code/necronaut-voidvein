@@ -1,0 +1,14 @@
+{
+  "name": "necronaut-voidvein",
+  "version": "0.16.6",
+  "private": true,
+  "description": "NECRONAUT: VOIDVEIN — source export for independent development",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "build": "node scripts/build-worker.mjs",
+    "pretest": "npm run build",
+    "test": "node --test --test-concurrency=1 \"tests/*.cjs\" \"tests/*.mjs\""
+  }
+}

@@ -1,0 +1,5 @@
+# VOIDVEIN — v0.4.1
+FR-037: Main menu accepts public nickname, 2–20 Unicode letters/numbers/spaces/hyphens/underscores, trimmed. Required for a ranked run. Nickname and random browser player ID persist in localStorage when available. No account or password.
+FR-038: At completed run (win or defeat), one best score per browser player ID is saved in shared D1. Points = 100 × kills + whole seconds survived + 1000 on victory. Server recalculates and validates bounds rather than trusting supplied score. A lower/equal result cannot replace a record; nickname on best record updates on improved score. Abandoned runs not submitted. UI shows save success/failure and allows retry.
+FR-039: Public top 50 ordered by score descending, kills, time, level and earliest record. Leaderboard available from main menu and results; Refresh loads latest server data. Empty and error states.
+FR-040: Nicknames are public; client-side game statistics are not cryptographically verified (no anti-cheat or account authentication). Different browsers can have identical nicknames, and clearing storage makes a new player ID. Archived versions unranked.
