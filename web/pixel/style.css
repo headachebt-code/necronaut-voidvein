@@ -283,3 +283,11 @@ button.upgrade{border-color:#6e4975;background:linear-gradient(125deg,#3021 0%,#
 #app[data-ios-viewport=true][data-visible-landscape=true] #panel .wordmark{
  font-size:clamp(28px,6vw,48px);max-width:100%;
 }
+
+/* Run-local artifact rewards: text labels accompany the rarity colors. */
+#app #panel [data-rarity="common"]{border-left-color:#a8b9ae}
+#app #panel [data-rarity="rare"]{border-left-color:#78b8df}
+#app #panel [data-rarity="epic"]{border-left-color:#c69ae8}
+#app #panel [data-rarity="cursed"]{border-left-color:#e58b96}
+#app #panel button.artifact[data-rarity="cursed"]{background:linear-gradient(125deg,#39242b,#19171d)}
+#app #panel .artifactHeading{font-size:15px;text-align:left;margin:12px 0 6px;color:#eadfbd}
