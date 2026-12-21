@@ -48,13 +48,24 @@ function fixture(folder='web'){
  function back(){const btn=els.get('panel').children.find(e=>e.textContent==='Назад');assert.ok(btn);btn.listeners.click()}
  run('start();finish(false)');assert.equal(calls.length,1);const box=run('game.scoreBox');
  run('leaderboard("result")');back();assert.equal(calls.length,1);assert.equal(run('game.scoreBox'),box);
- pending[0].resolve({best:{score:100}});await flush();
- assert.match(box.children[1].textContent,/личный рекорд: 100/);
+ pending[0].resolve({score:100,best:{score:100},recordUpdated:true});await flush();
+ assert.equal(box.children[1].textContent,'Новый личный рекорд: 100!');
  run('leaderboard("result")');back();run('finish(false)');assert.equal(calls.length,1);
  run('start();finish(false)');assert.equal(calls.length,2);const failure=run('game.scoreBox');
  pending[1].reject(Error('offline'));await flush();assert.equal(failure.children[2].hidden,false);
  run('leaderboard("result")');back();assert.equal(calls.length,2);
- failure.children[2].onclick();failure.children[2].onclick();assert.equal(calls.length,3);pending[2].resolve({best:{score:200}});await flush();assert.equal(failure.children[2].hidden,true);
+ failure.children[2].onclick();failure.children[2].onclick();assert.equal(calls.length,3);pending[2].resolve({score:100,best:{score:200},recordUpdated:false});await flush();assert.equal(failure.children[2].hidden,true);assert.equal(failure.children[1].textContent,'Личный рекорд не побит · лучший результат: 200');
  run('start();finish(false)');assert.equal(calls.length,4);pending[3].reject(Object.assign(Error('old'),{code:'BUILD_OUTDATED'}));await flush();assert.match(run('game.scoreBox').children[1].textContent,/устарела/);assert.equal(run('game.scoreBox').children[2].hidden,true);
  console.log('EH-010: pending/success/error/back navigation, repeated finish, manual retry, new run and outdated-build states passed');
+ run('start();finish(false)');assert.equal(calls.length,5);
+ pending[4].resolve({score:200,best:{score:200},recordUpdated:false});await flush();
+ assert.equal(run('game.scoreBox').children[1].textContent,'Результат совпал с личным рекордом: 200');
+ run('start();finish(false)');assert.equal(calls.length,6);
+ pending[5].resolve({score:200,best:{score:200}});await flush();
+ assert.equal(run('game.scoreBox').children[1].textContent,'Результат совпал с личным рекордом: 200');
+ run('start();finish(false)');assert.equal(calls.length,7);
+ pending[6].resolve({score:200,best:null});await flush();
+ assert.match(run('game.scoreBox').children[1].textContent,/Не удалось сохранить/);
+ assert.equal(run('game.scoreBox').children[2].hidden,false);
+ console.log('EH-011: new, lower, equal, legacy response and malformed response feedback passed');
 })().catch(e=>{console.error(e);process.exitCode=1});

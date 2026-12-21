@@ -31,9 +31,11 @@ export default {
           if(referer){try{const from=new URL(referer);archive=from.origin===url.origin&&!['/','/index.html'].includes(from.pathname)}catch{}}
           if(archive||payload?.build!==RANKED_BUILD)return json({error:'Сборка не участвует в рейтинге',code:'BUILD_OUTDATED'},409);
           const v=validate(payload);if(!v)return json({error:'Некорректные данные результата'},400);
-          await env.DB.prepare('INSERT INTO leaderboard (player_id,nickname,score,seconds,kills,level,won) VALUES (?,?,?,?,?,?,?) ON CONFLICT(player_id) DO UPDATE SET nickname=excluded.nickname,score=excluded.score,seconds=excluded.seconds,kills=excluded.kills,level=excluded.level,won=excluded.won,updated_at=CURRENT_TIMESTAMP WHERE excluded.score>leaderboard.score').bind(v.playerId,v.nickname,v.score,v.seconds,v.kills,v.level,v.won?1:0).run();
+          const write=await env.DB.prepare('INSERT INTO leaderboard (player_id,nickname,score,seconds,kills,level,won) VALUES (?,?,?,?,?,?,?) ON CONFLICT(player_id) DO UPDATE SET nickname=excluded.nickname,score=excluded.score,seconds=excluded.seconds,kills=excluded.kills,level=excluded.level,won=excluded.won,updated_at=CURRENT_TIMESTAMP WHERE excluded.score>leaderboard.score').bind(v.playerId,v.nickname,v.score,v.seconds,v.kills,v.level,v.won?1:0).run();
           const best=await env.DB.prepare('SELECT nickname,score,seconds,kills,level,won FROM leaderboard WHERE player_id=?').bind(v.playerId).first();
-          return json({score:v.score,best});
+          // D1 returns meta.changes; the local SQLite adapter returns changes.
+          const recordUpdated=(write.meta?.changes??write.changes)>0;
+          return json({score:v.score,best,recordUpdated});
         }
         return json({error:'Метод не поддерживается'},405);
       }catch(e){return json({error:'Не удалось обратиться к таблице'},503)}

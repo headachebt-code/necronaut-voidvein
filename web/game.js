@@ -98,7 +98,12 @@ function renderScoreSave(record){
   if(pending||settled)return;
   pending=true;retry.hidden=true;status.textContent='Сохранение результата…';
   try{
-   const result=await ranking.submit(record);settled=true;status.textContent='В таблице · личный рекорд: '+result.best.score
+   const result=await ranking.submit(record),score=result?.score,best=result?.best?.score;
+   if(!Number.isInteger(score)||!Number.isInteger(best)||best<score)throw Error('Некорректный ответ рейтинга');
+   if(best>score)status.textContent='Личный рекорд не побит · лучший результат: '+best;
+   else if(result.recordUpdated===true)status.textContent='Новый личный рекорд: '+best+'!';
+   else status.textContent='Результат совпал с личным рекордом: '+best;
+   settled=true
   }catch(e){
    if(e?.code==='BUILD_OUTDATED'){settled=true;status.textContent='Эта сборка устарела. Обновите игру для участия в рейтинге.'}
    else{status.textContent='Не удалось сохранить результат. Проверьте интернет.';retry.hidden=false}
