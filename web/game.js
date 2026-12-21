@@ -57,15 +57,15 @@ let lastTap=null;function clearInput(){lastTap=null;$('dashMarker').hidden=true;
 function visibleGame(on){gameAudio.setScene(mode);$('app').setAttribute('data-mode',mode);hud.hidden=!on;stick.hidden=true;$('xpHud').hidden=!on;$('sanityHud').hidden=!on;const dynamic=touch()&&settings.dashMode==='dynamic';$('dash').hidden=dynamic;$('dynamicDashStatus').hidden=!dynamic;overlay.hidden=mode==='playing';fit();}
 function btn(label,action,primary=false){const b=document.createElement('button');b.textContent=label;if(primary)b.className='primary';b.addEventListener('click',()=>{unlock();sfx('click');action()});panel.append(b);return b}
 function html(s){panel.innerHTML=s}
-function menu(){setDeck(0);panel.classList.remove('levelMenu');mode='menu';clearInput();game=null;$('app').style.setProperty('--infection','0');$('app').setAttribute('data-corruption','stable');visibleGame(false);html('<div class="menuMark"><div class="sector">СОБОР БЕЗДНЫ / СЕКТОР 07</div><h1 class="wordmark" aria-label="NECRONAUT: VOIDVEIN">NECRONAUT<span class="wordmarkSub">: VOIDVEIN</span></h1><p>Продержись пять минут на борту и убей Иш-Ваала.</p></div>');const form=document.createElement('div');form.className='nickForm';form.innerHTML='<label for="nickname">Никнейм</label><input id="nickname" maxlength="20" autocomplete="off" placeholder="Введите никнейм"><small>Будет виден в общей таблице рекордов.</small><div class="nickError" role="status"></div>';panel.append(form);const nick=form.querySelector('input');nick.value=ranking.nick;nick.oninput=()=>{if(ranking.valid(nick.value))ranking.save(nick.value);form.querySelector('.nickError').textContent=''};btn('Начать забег',()=>{if(!ranking.save(nick.value)){form.querySelector('.nickError').textContent='Никнейм: 2–20 букв, цифр, пробелов, дефисов или подчёркиваний.';nick.focus();return}start()},true);btn('Таблица лидеров',()=>leaderboard('menu'));btn('Управление' ,()=>controls('menu'));btn('Настройки',()=>options('menu'));window.necroShell?.mount(panel,true);panel.insertAdjacentHTML('beforeend','<div class="version">v0.17.0-dev.2　·　СЕКТОР 07</div>')}
-function controls(from){returnMode=from;mode='controls';visibleGame(false);html('<h2>Управление</h2>'+ (touch()?'<p>Коснитесь свободной области арены и тяните палец для перемещения. В динамическом режиме коснитесь арены ещё одним пальцем при удержании джойстика или дважды быстро коснитесь одной области. В фиксированном режиме нажмите кнопку «Рывок». Выбор режима находится в настройках.</p>':'<div class="keys">W A S D / ↑ ← ↓ →</div><p>Перемещение персонажа. Пробел или Shift — рывок. Esc — пауза.</p>')+'<p>Оружие автоматически атакует ближайшего противника в радиусе действия. Ручного прицеливания нет.</p><p>Уходите из круга до вспышки. Разлом выжигает рассудок, гравитация притягивает. Белые кристаллы особых врагов дают +4 очка рассудка. Светлые зоны с крестом и «Якорь сознания» восстанавливают рассудок. Рассудок измеряется в очках (начальный максимум 100). При 70 очках слышен шёпот, при 50 появляются фантомы. Развейте их рывком. При 30 очках урон +25%, скорость −20%, появляются метки. При 10 очках теряете 2 HP каждые 4 с. При нуле входящий урон +50%, преследователь исчезает при восстановлении рассудка. Иш-Ваал приходит в 4:10. Убейте его и доживите до 5:00. Каждый третий уровень даёт мутацию. На 4-м и 8-м уровнях выберите артефакт вместо улучшения. Артефакты действуют до конца забега; проклятые имеют цену. Случайные события можно принять или пропустить; во время выбора бой остановлен. До 4 видов оружия, до 5 уровней каждого. Эволюции активируются автоматически. Рецепты есть в паузе. За забег можно трижды перебросить обычные улучшения.</p><p>Дробовик и импульс отталкивают врагов, дуговой разряд оглушает. Босс невосприимчив к контролю. Рывок защищает от урона, базовая перезарядка — 3 секунды. Страж появляется с '+fmt(MINI_TIMES.warden)+', Хор с '+fmt(MINI_TIMES.choir)+' после победы над Стражем. У Иш-Ваала три фазы; после атаки открывается ядро, урон по нему выше. На реакторе выберите один из четырёх режимов питания. Переходы между отсеками — через подписанные шлюзы. Постойте на светящейся площадке 0,75 с для активации станции; каждая используется один раз. Враги преследуют вас при переходе, а во время боя с боссом шлюзы блокируются. Паразит выжигает рассудок в бирюзовом круге. Панцирник фиксирует направление тарана, затем стоит две секунды: рывком обходите его и бейте в спину с бонусом к урону. У Шепчущего сплошная фиолетовая метка настоящая, тусклые призрачные — обман. Носитель выпускает мелких паразитов при смерти. Перед рывком таранщик пригибается и оставляет след когтей на пути атаки. Плюющийся враг заряжает сгусток кислоты, его траекторию отмечают брызги. Светящиеся трещины на полу предупреждают об ударе Бездны.</p>');btn('Назад',()=>back(from))}
+function menu(){setDeck(0);panel.classList.remove('levelMenu');mode='menu';clearInput();game=null;$('app').style.setProperty('--infection','0');$('app').setAttribute('data-corruption','stable');visibleGame(false);html('<div class="menuMark"><div class="sector">СОБОР БЕЗДНЫ / СЕКТОР 07</div><h1 class="wordmark" aria-label="NECRONAUT: VOIDVEIN">NECRONAUT<span class="wordmarkSub">: VOIDVEIN</span></h1><p>Продержись пять минут на борту и убей Иш-Ваала.</p></div>');const form=document.createElement('div');form.className='nickForm';form.innerHTML='<label for="nickname">Никнейм</label><input id="nickname" maxlength="20" autocomplete="off" placeholder="Введите никнейм"><small>Будет виден в общей таблице рекордов.</small><div class="nickError" role="status"></div>';panel.append(form);const nick=form.querySelector('input');nick.value=ranking.nick;nick.oninput=()=>{if(ranking.valid(nick.value))ranking.save(nick.value);form.querySelector('.nickError').textContent=''};btn('Начать забег',()=>{if(!ranking.save(nick.value)){form.querySelector('.nickError').textContent='Никнейм: 2–20 букв, цифр, пробелов, дефисов или подчёркиваний.';nick.focus();return}start()},true);btn('Таблица лидеров',()=>leaderboard('menu'));btn('Управление' ,()=>controls('menu'));btn('Настройки',()=>options('menu'));window.necroShell?.mount(panel,true);panel.insertAdjacentHTML('beforeend','<div class="version">v0.17.0 BETA　·　СЕКТОР 07</div>')}
+function controls(from){returnMode=from;mode='controls';visibleGame(false);html('<h2>Управление</h2>'+ (touch()?'<p>Коснитесь свободной области арены и тяните палец для перемещения. В динамическом режиме коснитесь арены ещё одним пальцем при удержании джойстика или дважды быстро коснитесь одной области. В фиксированном режиме нажмите кнопку «Рывок». Выбор режима находится в настройках.</p>':'<div class="keys">W A S D / ↑ ← ↓ →</div><p>Перемещение персонажа. Пробел или Shift — рывок. Esc — пауза.</p>')+'<p>Оружие автоматически атакует ближайшего противника в радиусе действия. Ручного прицеливания нет.</p><p>Уходите из круга до вспышки. Разлом выжигает рассудок, гравитация притягивает. Белые кристаллы особых врагов дают +4 очка рассудка. Светлые зоны с крестом и «Якорь сознания» восстанавливают рассудок. Рассудок измеряется в очках (начальный максимум 100). При 70 очках слышен шёпот, при 50 появляются фантомы. Развейте их рывком. При 30 очках урон +25%, скорость −20%, появляются метки. При 10 очках теряете 2 HP каждые 4 с. При нуле входящий урон +50%, преследователь исчезает при восстановлении рассудка. Иш-Ваал приходит в 4:10. Убейте его и доживите до 5:00. Каждый третий уровень даёт мутацию. На 4-м и 8-м уровнях выберите артефакт вместо улучшения. Артефакты действуют до конца забега; проклятые имеют цену. События появляются прямо на палубе. Встаньте в светящийся круг и неподвижно удерживайтесь 1,5 с для активации. Бой не останавливается. Цена и награда указаны у объекта. До 4 видов оружия, до 5 уровней каждого. Эволюции активируются автоматически. Рецепты есть в паузе. За забег можно трижды перебросить обычные улучшения.</p><p>Дробовик и импульс отталкивают врагов, дуговой разряд оглушает. Босс невосприимчив к контролю. Рывок защищает от урона, базовая перезарядка — 3 секунды. Страж появляется с '+fmt(MINI_TIMES.warden)+', Хор с '+fmt(MINI_TIMES.choir)+' после победы над Стражем. У Иш-Ваала три фазы; после атаки открывается ядро, урон по нему выше. На реакторе выберите один из четырёх режимов питания. Переходы между отсеками — через подписанные шлюзы. Постойте на светящейся площадке 0,75 с для активации станции; каждая используется один раз. Враги преследуют вас при переходе, а во время боя с боссом шлюзы блокируются. Паразит выжигает рассудок в бирюзовом круге. Панцирник фиксирует направление тарана, затем стоит две секунды: рывком обходите его и бейте в спину с бонусом к урону. У Шепчущего сплошная фиолетовая метка настоящая, тусклые призрачные — обман. Носитель выпускает мелких паразитов при смерти. Перед рывком таранщик пригибается и оставляет след когтей на пути атаки. Плюющийся враг заряжает сгусток кислоты, его траекторию отмечают брызги. Светящиеся трещины на полу предупреждают об ударе Бездны.</p>');btn('Назад',()=>back(from))}
 function save(){gameAudio.update(settings);try{localStorage.setItem('eh-settings',JSON.stringify(settings))}catch{}}
 function options(from){returnMode=from;mode='settings';visibleGame(false);html('<h2>Настройки</h2>');for(const [k,label] of [['master','Общая громкость'],['music','Музыка'],['effects','Звуковые эффекты']]){const l=document.createElement('label');l.className='setting';l.innerHTML='<span>'+label+'<b>'+settings[k]+'%</b></span><input type="range" min="0" max="100" step="1" value="'+settings[k]+'">';l.querySelector('input').oninput=e=>{settings[k]=+e.target.value;l.querySelector('b').textContent=settings[k]+'%';save()};panel.append(l)}
 const l=document.createElement('label');l.className='setting';l.innerHTML='<span>Качество изображения и эффектов</span><select><option value="low">Низкое</option><option value="medium">Среднее</option><option value="high">Высокое</option></select>';l.querySelector('select').value=settings.quality;l.querySelector('select').onchange=e=>{settings.quality=e.target.value;save()};panel.append(l);
 const dashSelect=document.createElement('label');dashSelect.className='setting';dashSelect.innerHTML='<span>Управление рывком (сенсорное)</span><select><option value="dynamic">Динамическое — касанием</option><option value="fixed">Фиксированная кнопка</option></select><small>Динамический режим: второй палец на арене или двойное касание.</small>';dashSelect.querySelector('select').value=settings.dashMode;dashSelect.querySelector('select').onchange=e=>{settings.dashMode=e.target.value;save()};panel.append(dashSelect);
 const check=document.createElement('label');check.innerHTML='<input type="checkbox" '+(settings.shake?'checked':'')+'> Тряска экрана';check.querySelector('input').onchange=e=>{settings.shake=e.target.checked;save()};panel.append(check);btn('Проверить звук',()=>sfx('preview'));btn('Проверить музыку',()=>sfx('musicPreview'));btn('Проверить тему босса',()=>sfx('bossMusicPreview'));btn('Сбросить настройки',()=>{settings={...defaults};save();options(from)});btn('Назад',()=>back(from));}
 function back(from){if(from==='paused')pause();else menu()}
-function start(){setDeck(0);game={nickname:ranking.nick,p:{x:768,y:570,hp:100,dir:0,hit:0},enemies:[],shots:[],particles:[],flashes:[],impacts:[],blastId:0,t:0,spawn:.6,fire:0,kills:0,dealt:0,taken:0,shake:0,flash:0,xp:0,level:1,xpNeed:20,pickups:[],shotgun:0,disc:0,flame:0,blades:0,abyss:0,ready:{},effects:[],discs:[],rolls:3,rifle:1,coil:0,pulse:0,pulseCd:0,coilCd:0,speed:180,maxHp:100,upgradeCounts:{},rings:[],arcs:[],nav:null,sanity:100,maxSanity:100,accepted:false,depth:0,decay:0,ghosts:[],ghostAt:0,hunter:null,pool:null,nextPool:38,whisperAt:0,visions:[],visionCd:2,anomaly:null,nextAnomaly:15,anomalyCount:0,mutations:{},artifacts:{},encounters:{next:0,seen:[],history:[],active:null},damageMult:1,cooldownMult:1,zoneSlow:1,minSanity:100,dashCd:0,dashLeft:0,dashDir:{x:1,y:0},moveDir:{x:1,y:0},dashActive:false,hostileShots:[],trails:[],firstCharger:false,firstSpitter:false};mode='playing';clearInput();musicTimer=0;visibleGame(true);updateHud();sfx('start');}
+function start(){setDeck(0);game={nickname:ranking.nick,p:{x:768,y:570,hp:100,dir:0,hit:0},enemies:[],shots:[],particles:[],flashes:[],impacts:[],blastId:0,t:0,spawn:.6,fire:0,kills:0,dealt:0,taken:0,shake:0,flash:0,xp:0,level:1,xpNeed:20,pickups:[],shotgun:0,disc:0,flame:0,blades:0,abyss:0,ready:{},effects:[],discs:[],rolls:3,rifle:1,coil:0,pulse:0,pulseCd:0,coilCd:0,speed:180,maxHp:100,upgradeCounts:{},rings:[],arcs:[],nav:null,sanity:100,maxSanity:100,accepted:false,depth:0,decay:0,ghosts:[],ghostAt:0,hunter:null,pool:null,nextPool:38,whisperAt:0,visions:[],visionCd:2,anomaly:null,nextAnomaly:15,anomalyCount:0,mutations:{},artifacts:{},encounters:{next:0,seen:[],history:[],active:null,pending:null,fx:null},damageMult:1,cooldownMult:1,zoneSlow:1,minSanity:100,dashCd:0,dashLeft:0,dashDir:{x:1,y:0},moveDir:{x:1,y:0},dashActive:false,hostileShots:[],trails:[],firstCharger:false,firstSpitter:false};mode='playing';clearInput();musicTimer=0;visibleGame(true);updateHud();sfx('start');}
 function pause(){if(!game)return;mode='paused';clearInput();visibleGame(false);html('<h2>Пауза</h2>'+equipment(game)+'<p class="statNote">Рассудок: '+sanityDisplay(game)+(!game.accepted&&game.depth>=10?'<br>Зов Бездны · '+Math.floor(game.depth)+' / 60 с ниже 10 очков':'')+'<br>Мутации: '+mutationSummary(game)+(encounterStatus(game)?'<br>'+encounterStatus(game):'')+'</p>');btn('Продолжить',resume,true);btn('Управление',()=>controls('paused'));btn('Настройки',()=>options('paused'));window.necroShell?.mount(panel,true);btn('Главное меню',()=>{mode='confirm';html('<h2>Покинуть забег?</h2><p>Прогресс текущего забега будет потерян.</p>');btn('Покинуть',menu);btn('Отмена',pause,true)})}
 function resume(){mode='playing';clearInput();visibleGame(true)}
 function fmt(t){const n=Math.floor(t);return String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0')}
@@ -73,7 +73,7 @@ function finish(win){
  if(!game)return;
  if(!game.resultRecord){
   endEncounter(game,false);
-  for(const entry of game.encounters?.history??[])if(entry.status==='offered')entry.status='skipped';
+  expireEncounter(game,false);
   game.resultRecord={playerId:ranking.playerId,nickname:game.nickname,seconds:Math.floor(game.t),kills:game.kills,level:game.level,won:win};
   ranking.result=game.resultRecord;clearInput();sfx(win?'victory':'death')
  }
@@ -207,7 +207,7 @@ function choosePower(g,id){
  if(id==='discharge')g.powerReady=g.t;
  g.evoNotice={text:powerModes[id].name,until:g.t+4};sfx('pulse');return true
 }
-function attackCooldown(g){return g.cooldownMult*(g.power==='weapon'?.72:1)*(overchargeActive(g)?.8:1)}
+function attackCooldown(g){return g.cooldownMult*(g.power==='weapon'?.72:1)*(overchargeActive(g)?.85:1)}
 function powerStep(g){
  if(g.power!=='discharge'||g.t<(g.powerReady||0))return;
  const targets=g.enemies.filter(e=>e.hp>0&&dist(g.p,e)<=270&&clearPath(g.p,e,2));
@@ -231,78 +231,116 @@ function encounterRandom(g){
  state.rng=(Math.imul(state.rng,1664525)+1013904223)>>>0;
  return state.rng/4294967296
 }
+const encounterHold=1.5,encounterRadius=48,encounterLifetime=25;
 const encounterDefs={
- distress:{name:'Сигнал бедствия',desc:g=>'Цена: 12 рассудка. Убейте '+distressTarget(g)+' врагов за 20 с: награда 45 XP и лечение 15 HP.',action:'Ответить на сигнал',cost:g=>g.sanity>=12},
- altar:{name:'Алтарь Бездны',desc:'Жертвуйте 25 рассудка за +15% к базовому урону до конца забега.',action:'Принести жертву',cost:g=>g.sanity>=25},
- cache:{name:'Аварийный контейнер',desc:'Вскрытие стоит 10 HP. Внутри одна случайная награда: 25 HP, 25 рассудка или 40 XP.',action:'Вскрыть контейнер',cost:g=>g.p.hp>10},
- reactor:{name:'Нестабильный реактор',desc:'Цена: 10 рассудка. На 15 с перезарядка автоатак −20%, фоновая потеря рассудка +50%.',action:'Принять перегрузку',cost:g=>g.sanity>=10}
+ distress:{name:'Сигнал бедствия',color:'#79d2e3',price:'−12 рассудка',reward:g=>distressTarget(g)+' врагов / 20 с · +35 XP, 10 HP',cost:g=>g.sanity>=12},
+ altar:{name:'Алтарь Бездны',color:'#c19ae9',price:'−25 рассудка',reward:()=>'+10% баз. урона',cost:g=>g.sanity>=25},
+ cache:{name:'Аварийный контейнер',color:'#e5b96e',price:'−12 HP',reward:()=> '20 HP, 20 рассудка или 30 XP',cost:g=>g.p.hp>12},
+ reactor:{name:'Нестабильный реактор',color:'#e88e74',price:'−12 рассудка',reward:()=> '15 с: интервал атак −15%, потеря рассудка +50%',cost:g=>g.sanity>=12}
 };
 function distressTarget(g){return g.t<75?5:g.t<150?7:8}
 function overchargeActive(g){const a=g.encounters?.active;return a?.id==='reactor'&&g.t<a.until}
 function encounterNotice(g,text){g.evoNotice={text,until:g.t+4}}
 function endEncounter(g,success){
- const state=g.encounters,a=state?.active;
- if(!a)return;
+ const state=g.encounters,a=state?.active;if(!a)return;
  a.entry.status=success?'complete':'failed';state.active=null;
  if(a.id==='distress'&&success){
-  g.xp+=45;g.p.hp=Math.min(g.maxHp,g.p.hp+15);sfx('xp');
-  encounterNotice(g,'Сигнал: +45 XP · лечение 15 HP')
+  g.xp+=35;g.p.hp=Math.min(g.maxHp,g.p.hp+10);sfx('xp');encounterNotice(g,'Сигнал: +35 XP · лечение 10 HP')
  }else if(a.id==='distress')encounterNotice(g,'Сигнал потерян');
  else encounterNotice(g,success?'Перегрузка завершена':'Перегрузка прервана')
 }
-function tickEncounter(g){
- const a=g.encounters?.active;if(!a)return;
- if(a.id==='distress'){
-  if(g.t<=a.until&&g.kills-a.startKills>=a.goal)endEncounter(g,true);
-  else if(g.t>=a.until)endEncounter(g,false)
- }else if(g.t>=a.until)endEncounter(g,true)
+function expireEncounter(g,notify=true){
+ const state=g.encounters,q=state?.pending;if(!q)return;
+ q.entry.status='skipped';state.pending=null;
+ if(notify)encounterNotice(g,'Событие недоступно')
 }
-function encounterStatus(g){
- const a=g.encounters?.active;
- if(!a)return '';
- const left=Math.max(0,Math.ceil(a.until-g.t));
- return a.id==='distress'?'Сигнал: '+Math.min(a.goal,g.kills-a.startKills)+'/'+a.goal+' · '+left+' с':'Перегрузка · '+left+' с'
-}
-function acceptEncounter(g,id,entry,random=()=>encounterRandom(g)){
- const d=encounterDefs[id],state=g.encounters;
- if(!d||!state||entry.id!==id||!state.history.includes(entry)||entry.status!=='offered'||state.active||!d.cost(g))return false;
- entry.status='complete';
- if(id==='distress'){
-  setSanity(g,g.sanity-12);entry.status='active';state.active={id,until:g.t+20,startKills:g.kills,goal:distressTarget(g),entry}
- }else if(id==='altar'){
-  setSanity(g,g.sanity-25);g.damageMult+=.15;encounterNotice(g,'Алтарь: урон +15%')
- }else if(id==='cache'){
-  // Direct nonlethal cost, not incoming combat damage or a free invulnerability window.
-  g.p.hp-=10;g.taken+=10;
-  const rewards=['xp'];
-  if(g.p.hp<g.maxHp)rewards.push('hp');
-  if(g.sanity<g.maxSanity)rewards.push('sanity');
-  const reward=rewards[Math.min(rewards.length-1,Math.floor(random()*rewards.length))];
-  if(reward==='hp'){const gained=Math.min(25,g.maxHp-g.p.hp);g.p.hp+=gained;encounterNotice(g,'Контейнер: +'+gained+' HP')}
-  else if(reward==='sanity'){const gained=Math.min(25,g.maxSanity-g.sanity);setSanity(g,g.sanity+gained);encounterNotice(g,'Контейнер: +'+Math.round(gained)+' рассудка')}
-  else{g.xp+=40;encounterNotice(g,'Контейнер: +40 XP')}
- }else{
-  setSanity(g,g.sanity-10);entry.status='active';state.active={id,until:g.t+15,entry}
+function encounterPosition(g){
+ const p=g.p,station=decks[layoutIndex].station;
+ const valid=q=>!blocked(q.x,q.y,55)&&gates.every(gate=>dist(gate,q)>115)&&(!station||dist(q,station)>110)&&
+  (!g.anomaly||dist(q,g.anomaly)>g.anomaly.r+64)&&(!g.pool||dist(q,g.pool)>110);
+ // Deterministic geometry search; no combat RNG is consumed by a skipped event.
+ const start=(Math.floor(g.t)+layoutIndex*7)%32;
+ for(const r of [215,275,160,330])for(let i=0;i<32;i++){
+  const a=(start+i)*Math.PI/16,q={x:Math.round(p.x+Math.cos(a)*r),y:Math.round(p.y+Math.sin(a)*r)};
+  if(valid(q)&&clearPath(p,q,R))return q
  }
- sfx('upgrade');return true
+ // A fallback reachable through normal corridors, even without direct line of sight.
+ const nav=navField(p);if(!nav)return null;
+ let best=null,score=Infinity;
+ for(let i=0;i<N;i++){
+  if(nav.d[i]<0)continue;const q=center(i),d=dist(p,q);
+  if(d<140||d>360||!valid(q))continue;
+  const s=Math.abs(d-215)+nav.d[i]*3;if(s<score){score=s;best=q}
+ }
+ return best
 }
 function offerEncounter(g,random=()=>encounterRandom(g)){
  const state=g.encounters;
- if(mode!=='playing'||game!==g||!state||state.active||g.p.hp<=0||g.boss||g.t>=235||g.t<encounterTimes[state.next]||state.next>=encounterTimes.length||
+ if(mode!=='playing'||game!==g||!state||state.pending||state.active||g.p.hp<=0||g.boss||g.t>=235||
+    state.next>=encounterTimes.length||g.t<encounterTimes[state.next]||g.t<(state.retryAt||0)||
     g.labAttack||g.labBestiary||g.labBoss||g.labWeapon||g.labShip)return false;
+ const q=encounterPosition(g);if(!q){state.retryAt=g.t+.75;return false}
  const pool=Object.keys(encounterDefs).filter(id=>!state.seen.includes(id));
- const id=pool[Math.min(pool.length-1,Math.floor(random()*pool.length))],d=encounterDefs[id];
+ const id=pool[Math.min(pool.length-1,Math.floor(random()*pool.length))];
  state.next++;state.seen.push(id);
- const entry={id,status:'offered'};state.history.push(entry);
- mode='encounter';clearInput();visibleGame(false);
- html('<h2>'+d.name+'</h2><p>'+(typeof d.desc==='function'?d.desc(g):d.desc)+'</p>');
- overlay.scrollTop=0;
- const current=()=>mode==='encounter'&&game===g&&entry.status==='offered';
- function close(){resume();updateHud();if(g.xp>=g.xpNeed)levelUp()}
- const b=btn(d.action,()=>{if(current()&&acceptEncounter(g,id,entry))close()},true);
- if(!d.cost(g)){b.disabled=true;const note=document.createElement('p');note.className='statNote';note.textContent=id==='cache'?'Нужно больше 10 HP.':'Недостаточно рассудка.';panel.append(note)}
- btn('Пропустить',()=>{if(!current())return;entry.status='skipped';close()});
+ const entry={id,status:'available'};state.history.push(entry);
+ state.pending={...q,id,entry,deck:layoutIndex,until:Math.min(g.t+encounterLifetime,235),hold:0};
  return true
+}
+function acceptEncounter(g,q,random=()=>encounterRandom(g)){
+ const state=g.encounters,d=encounterDefs[q.id],entry=q.entry;
+ if(!d||!state||state.pending!==q||entry.status!=='available'||state.active||!d.cost(g)||mode!=='playing'||
+    g.p.hp<=0||q.deck!==layoutIndex||g.t>=q.until||q.hold<encounterHold||g.dashActive||g.moving||dist(g.p,q)>encounterRadius||!clearPath(g.p,q,R))return false;
+ const id=q.id;
+ state.pending=null;state.fx={x:q.x,y:q.y,id,deck:q.deck,until:g.t+.8};entry.status='complete';
+ if(id==='distress'){
+  setSanity(g,g.sanity-12);entry.status='active';state.active={id,until:g.t+20,startKills:g.kills,goal:distressTarget(g),entry}
+ }else if(id==='altar'){
+  setSanity(g,g.sanity-25);g.damageMult+=.1;encounterNotice(g,'Алтарь: баз. урон +10%')
+ }else if(id==='cache'){
+  g.p.hp-=12;g.taken+=12;
+  const rewards=['xp','hp'];if(g.sanity<g.maxSanity)rewards.push('sanity');
+  const reward=rewards[Math.min(rewards.length-1,Math.floor(random()*rewards.length))];
+  if(reward==='hp'){const gained=Math.min(20,g.maxHp-g.p.hp);g.p.hp+=gained;encounterNotice(g,'Контейнер: +'+gained+' HP')}
+  else if(reward==='sanity'){const gained=Math.min(20,g.maxSanity-g.sanity);setSanity(g,g.sanity+gained);encounterNotice(g,'Контейнер: +'+Math.round(gained)+' рассудка')}
+  else{g.xp+=30;encounterNotice(g,'Контейнер: +30 XP')}
+ }else{
+  setSanity(g,g.sanity-12);entry.status='active';state.active={id,until:g.t+15,entry}
+ }
+ sfx('upgrade');return true
+}
+function tickEncounter(g,dt){
+ const state=g.encounters;if(!state||mode!=='playing')return;
+ const a=state.active;
+ if(a){
+  if(a.id==='distress'){
+   if(g.t<=a.until&&g.kills-a.startKills>=a.goal)endEncounter(g,true);
+   else if(g.t>=a.until)endEncounter(g,false)
+  }else if(g.t>=a.until)endEncounter(g,true)
+ }
+ const q=state.pending;if(!q)return;
+ if(g.t>=q.until||g.boss){expireEncounter(g);return}
+ const ok=q.deck===layoutIndex&&!g.dashActive&&!g.moving&&dist(g.p,q)<=encounterRadius&&clearPath(g.p,q,R)&&encounterDefs[q.id].cost(g);
+ q.hold=ok?Math.min(encounterHold,q.hold+dt):0;
+ if(q.hold>=encounterHold)acceptEncounter(g,q)
+}
+function encounterDirection(p,q){
+ const dirs=['→','↘','↓','↙','←','↖','↑','↗'];return dirs[(Math.round(Math.atan2(q.y-p.y,q.x-p.x)/(Math.PI/4))+8)%8]
+}
+function encounterStatus(g){
+ const state=g.encounters,a=state?.active,q=state?.pending;
+ if(a){
+  const left=Math.max(0,Math.ceil(a.until-g.t));
+  return a.id==='distress'?'Сигнал: '+Math.min(a.goal,g.kills-a.startKills)+'/'+a.goal+' · '+left+' с':'Перегрузка · '+left+' с'
+ }
+ if(!q)return '';
+ const left=Math.max(0,Math.ceil(q.until-g.t)),d=encounterDefs[q.id];
+ if(q.deck!==layoutIndex)return d.name+' · '+decks[q.deck].name+' · '+left+' с';
+ if(dist(g.p,q)<=encounterRadius){
+  if(!d.cost(g))return d.name+' · '+(q.id==='cache'?'мало HP':'мало рассудка');
+  return d.name+' · стойте '+Math.max(0,encounterHold-q.hold).toFixed(1)+' с'
+ }
+ return encounterDirection(g.p,q)+' '+d.name+' · '+left+' с'
 }
 function shipStep(g,dt){
  if(g.labAttack||g.labBestiary||g.labBoss||g.labWeapon&&!g.labShip)return;
@@ -408,11 +446,11 @@ const rarities={common:{label:'Обычный',weight:8},rare:{label:'Редки
 const artifacts=[
  {id:'navigator',rarity:'common',name:'Компас навигатора',desc:'Скорость передвижения +12',apply:g=>g.speed+=12},
  {id:'bonePlate',rarity:'common',name:'Костяная пластина',desc:'Макс. HP +15 · лечит 15 HP',apply:g=>{g.maxHp+=15;g.p.hp=Math.min(g.maxHp,g.p.hp+15)}},
- {id:'resonator',rarity:'rare',name:'Резонатор пустоты',desc:'Бонус к базовому урону +15%',apply:g=>g.damageMult+=.15},
+ {id:'resonator',rarity:'rare',name:'Резонатор пустоты',desc:'Бонус к базовому урону +10%',apply:g=>g.damageMult+=.1},
  {id:'dashCoil',rarity:'rare',name:'Катушка рывка',desc:'Перезарядка рывка: 3 → 2,5 с',apply:g=>{}},
  {id:'quietSeal',rarity:'epic',name:'Печать тишины',desc:'Фоновая потеря рассудка −20% · не защищает от разломов и ударов',apply:g=>{}},
- {id:'arcRelic',rarity:'epic',name:'Грозовой осколок',desc:'Бонус к базовому урону +10% · дуговой разряд поражает на 1 цель больше',apply:g=>g.damageMult+=.1},
- {id:'blackHeart',rarity:'cursed',name:'Чёрное сердце',desc:'Бонус к базовому урону +25% · макс. рассудок −15 (мин. 50)',apply:g=>{g.damageMult+=.25;g.maxSanity=Math.max(50,g.maxSanity-15);setSanity(g,g.sanity)}},
+ {id:'arcRelic',rarity:'epic',name:'Грозовой осколок',desc:'Бонус к базовому урону +5% · дуговой разряд поражает на 1 цель больше',apply:g=>g.damageMult+=.05},
+ {id:'blackHeart',rarity:'cursed',name:'Чёрное сердце',desc:'Бонус к базовому урону +20% · макс. рассудок −15 (мин. 50)',apply:g=>{g.damageMult+=.2;g.maxSanity=Math.max(50,g.maxSanity-15);setSanity(g,g.sanity)}},
  {id:'bloodClock',rarity:'cursed',name:'Кровавые часы',desc:'Перезарядка автоатак −15% базовой (мин. 50%) · макс. HP −15 (мин. 40)',apply:g=>{g.cooldownMult=Math.max(.5,g.cooldownMult-.15);g.maxHp=Math.max(40,g.maxHp-15);g.p.hp=Math.min(g.maxHp,g.p.hp)}}
 ];
 function hasArtifact(g,id){return g.artifacts?.[id]===true}
@@ -787,7 +825,9 @@ function enemyStats(kind,t){
   leech:{hp:94,speed:147,damage:9,r:12,xp:29},shellback:{hp:190,speed:79,damage:20,r:20,xp:44},
   whisperer:{hp:126,speed:75,damage:10,r:15,xp:39},carrier:{hp:155,speed:87,damage:15,r:19,xp:38},
   brood:{hp:28,speed:170,damage:7,r:8,xp:4},warden:{hp:760,speed:92,damage:24,r:27,xp:95},choir:{hp:980,speed:78,damage:22,r:24,xp:125}}[kind];
- return {...base,hp:base.hp+Math.round(growth*(kind==='charger'?1.3:kind==='spitter'?1.15:1)),speed:base.speed+tier*5,xp:base.xp+tier*4}
+ const hp=base.hp+Math.round(growth*(kind==='charger'?1.3:kind==='spitter'?1.15:1));
+ const ramp=['warden','choir','brood'].includes(kind)?0:.08*clamp((t-60)/120,0,1);
+ return {...base,hp:Math.round(hp*(1+ramp)),speed:base.speed+tier*5,xp:base.xp+tier*4}
 }
 function enemy(kind){
  const g=game;
@@ -1141,15 +1181,77 @@ if(g.coil>0){g.coilCd=Math.max(0,g.coilCd-dt);if(g.coilCd<=0){const targets=g.en
 for(const b of g.shots){b.life-=dt;if(b.life<=0)continue;let dx=b.vx*dt,dy=b.vy*dt,n=Math.max(1,Math.ceil(Math.hypot(dx,dy)/7));for(let i=0;i<n&&b.life>0;i++){b.x+=dx/n;b.y+=dy/n;if(blocked(b.x,b.y,2)){b.life=0;sfx('wall');burst(b.x,b.y,'#83ced4',4);break}for(const e of g.enemies){if(e.hp>0&&!b.pierce?.has(e)&&dist(b,e)<e.r+3){damageEnemy(e,b.power??(20+(g.rifle-1)*5),b.pellet?'shotgun':'rifle',Math.atan2(b.vy,b.vx),b.blast);if(b.pierce)b.pierce.add(e);else{b.life=0;break}}}}}g.enemies=g.enemies.filter(e=>e.hp>0);hatchBrood(g);g.shots=g.shots.filter(b=>b.life>0);
 for(const b of g.hostileShots){b.life-=dt;if(b.life<=0)continue;const dx=b.vx*dt,dy=b.vy*dt,n=Math.max(1,Math.ceil(Math.hypot(dx,dy)/6));for(let i=0;i<n&&b.life>0;i++){b.x+=dx/n;b.y+=dy/n;if(blocked(b.x,b.y,5)){b.life=0;burst(b.x,b.y,'#ecae72',4);break}if(dist(b,p)<R+5){b.life=0;if(!g.dashActive)hurt(b.damage);break}}}g.hostileShots=g.hostileShots.filter(b=>b.life>0);
 if(p.hit<=0&&!g.dashActive){let e=g.enemies.find(e=>!e.special&&e.kind!=='shellback'&&!(e.stunUntil>g.t)&&dist(p,e)<R+e.r);if(e)hurt(e.damage)}if(p.hp<=0){updateHud();finish(false);return}if(g.labBoss&&!g.enemies.length){updateHud();finish(true);return}
-tickEncounter(g);
+tickEncounter(g,dt);
 for(const tr of g.trails)tr.life-=dt;g.trails=g.trails.filter(tr=>tr.life>0);
 for(const o of g.pickups){let d=dist(p,o);if(d<60&&d>20&&clearPath(o,p,2)){const m=Math.min(d-18,140*dt);o.x+=(p.x-o.x)/d*m;o.y+=(p.y-o.y)/d*m}if(dist(p,o)<=25){if(o.lucid)setSanity(g,g.sanity+4);g.xp+=o.value;o.value=0;sfx('xp')}}g.pickups=g.pickups.filter(o=>o.value>0);
 for(const r of g.rings)r.life-=dt;g.rings=g.rings.filter(r=>r.life>0);for(const a of g.arcs)a.life-=dt;g.arcs=g.arcs.filter(a=>a.life>0);
-for(const a of g.particles){a.life-=dt;a.x+=a.vx*dt;a.y+=a.vy*dt}g.particles=g.particles.filter(a=>a.life>0);g.flashes=g.flashes.filter(f=>g.t-f.at<f.life);g.impacts=g.impacts.filter(f=>g.t-f.at<f.life);g.shake=Math.max(0,g.shake-dt);g.flash=Math.max(0,g.flash-dt);updateHud();if(g.t>=300){finish(g.boss.hp===0);return}if(g.xp>=g.xpNeed)levelUp();else offerEncounter(g)}
+for(const a of g.particles){a.life-=dt;a.x+=a.vx*dt;a.y+=a.vy*dt}g.particles=g.particles.filter(a=>a.life>0);g.flashes=g.flashes.filter(f=>g.t-f.at<f.life);g.impacts=g.impacts.filter(f=>g.t-f.at<f.life);g.shake=Math.max(0,g.shake-dt);g.flash=Math.max(0,g.flash-dt);if(g.t<300)offerEncounter(g);updateHud();if(g.t>=300){finish(g.boss.hp===0);return}if(g.xp>=g.xpNeed)levelUp()}
 function rect(x,y,w,h,c){ctx.fillStyle=c;ctx.fillRect(Math.round(x),Math.round(y),w,h)}
+// World-space props, styled as the ship's existing pixel machinery. No UI modal.
+function drawEncounterGround(g){
+ const state=g.encounters,q=state?.pending,fx=state?.fx;
+ ctx.save();
+ if(q&&q.deck===layoutIndex){
+  const d=encounterDefs[q.id],pulse=.5+.5*Math.sin(g.t*5),ready=d.cost(g);
+  ctx.globalAlpha=.12+.06*pulse;ctx.fillStyle=d.color;ctx.beginPath();ctx.arc(q.x,q.y,encounterRadius,0,7);ctx.fill();ctx.globalAlpha=1;
+  ctx.lineWidth=2;ctx.strokeStyle=ready?d.color:'#8b8b82';ctx.setLineDash([9,5]);ctx.beginPath();ctx.arc(q.x,q.y,encounterRadius,0,7);ctx.stroke();ctx.setLineDash([]);
+  for(let i=0;i<4;i++){const a=i*Math.PI/2;rect(q.x+Math.cos(a)*encounterRadius-3,q.y+Math.sin(a)*encounterRadius-3,6,6,d.color)}
+  if(q.hold>0){ctx.lineWidth=5;ctx.strokeStyle='#f3e8c6';ctx.beginPath();ctx.arc(q.x,q.y,encounterRadius+5,-Math.PI/2,-Math.PI/2+Math.PI*2*q.hold/encounterHold);ctx.stroke()}
+ }
+ if(fx&&fx.deck===layoutIndex&&fx.until>g.t){
+  const t=1-(fx.until-g.t)/.8;ctx.globalAlpha=1-t;ctx.lineWidth=4;ctx.strokeStyle=encounterDefs[fx.id].color;
+  ctx.beginPath();ctx.arc(fx.x,fx.y,20+t*95,0,7);ctx.stroke();ctx.globalAlpha=1
+ }
+ if(overchargeActive(g)){
+  ctx.globalAlpha=.5;ctx.strokeStyle='#e88e74';ctx.lineWidth=2;ctx.setLineDash([6,7]);ctx.beginPath();ctx.arc(g.p.x,g.p.y,34+Math.sin(g.t*8)*3,0,7);ctx.stroke();ctx.setLineDash([])
+ }
+ ctx.restore()
+}
+function drawEncounterObject(g){
+ const q=g.encounters?.pending;if(!q||q.deck!==layoutIndex)return;
+ const d=encounterDefs[q.id],pulse=.5+.5*Math.sin(g.t*7),c=d.color;
+ ctx.save();ctx.translate(q.x,q.y-28);
+ // Each prop has a distinct silhouette and light pattern, not just a different color.
+ ctx.fillStyle='#080e11cc';ctx.beginPath();ctx.ellipse(0,18,32,13,0,0,7);ctx.fill();
+ if(q.id==='distress'){
+  rect(-23,-18,46,38,'#182a31');rect(-19,-22,38,38,'#3e5660');rect(-17,-17,34,26,'#14252b');
+  rect(-14,-14,28,15,'#0b171e');rect(-11,-11,22,9,'#367c8f');rect(-8,-8,16,3,c);
+  rect(-3,-40,6,17,'#94aeb2');rect(-7,-43,14,5,c);rect(-23,10,12,8,'#788f94');rect(11,10,12,8,'#788f94');
+  ctx.globalAlpha=.35+.4*pulse;ctx.strokeStyle=c;ctx.lineWidth=2;for(const r of [14,23,32]){ctx.beginPath();ctx.arc(0,-39,r,Math.PI*1.2,Math.PI*1.8);ctx.stroke()}ctx.globalAlpha=1
+ }else if(q.id==='altar'){
+  rect(-28,10,56,12,'#171421');rect(-22,5,44,12,'#57445e');rect(-12,-22,24,35,'#38273f');rect(-4,-18,8,23,c);
+  ctx.fillStyle='#211b2c';ctx.beginPath();ctx.moveTo(0,-47);ctx.lineTo(22,-22);ctx.lineTo(0,2);ctx.lineTo(-22,-22);ctx.closePath();ctx.fill();ctx.strokeStyle=c;ctx.lineWidth=2;ctx.stroke();
+  ctx.globalAlpha=.45+.5*pulse;ctx.fillStyle=c;ctx.beginPath();ctx.moveTo(0,-40);ctx.lineTo(10,-22);ctx.lineTo(0,-5);ctx.lineTo(-10,-22);ctx.closePath();ctx.fill();ctx.globalAlpha=1
+ }else if(q.id==='cache'){
+  rect(-32,-16,64,38,'#161e20');rect(-29,-20,58,36,'#6f5e40');rect(-25,-15,50,28,'#3b3e36');rect(-26,-19,52,12,'#9c8357');
+  for(const x of [-24,19]){rect(x,-18,5,31,'#c2aa76');rect(x+1,-11,3,20,'#201f18')}
+  rect(-9,-7,18,15,'#111d20');rect(-4,-4,8,8,c);rect(-30,15,60,4,'#222729');
+  ctx.globalAlpha=pulse;rect(-5,-4,10,3,'#faf0b6');ctx.globalAlpha=1
+ }else{
+  rect(-23,-27,46,48,'#342a2c');rect(-18,-31,36,48,'#605554');rect(-11,-25,22,38,'#24181d');
+  rect(-7,-18,14,25,c);rect(-5,-14,10,16,'#ffd0a0');
+  for(const side of [-1,1]){rect(side*23-4,-20,8,30,'#81716b');rect(side*30-4,-7,8,19,'#4b4140');rect(side*30-2,-3,4,8,c)}
+  ctx.strokeStyle=c;ctx.lineWidth=2;ctx.globalAlpha=.4+.5*pulse;ctx.beginPath();ctx.moveTo(-10,-22);ctx.lineTo(5,-12);ctx.lineTo(-3,-2);ctx.lineTo(12,8);ctx.stroke();ctx.globalAlpha=1
+ }
+ ctx.restore();
+ // World labels are rendered above actors, readable at the existing minimum zoom.
+ const lines=[d.name+' · '+Math.max(0,Math.ceil(q.until-g.t))+' с'];
+ if(dist(g.p,q)<=145)lines.push(d.price,d.reward(g));
+ if(dist(g.p,q)<=encounterRadius)lines.push(!d.cost(g)?'Недостаточно ресурса':q.hold>0?'Активация '+Math.round(q.hold/encounterHold*100)+'%':'Остановитесь на 1,5 с');
+ ctx.save();ctx.textAlign='center';ctx.textBaseline='middle';const font=Math.max(18,Math.round(12/scale));
+ const rows=[];
+ for(let i=0;i<lines.length;i++){
+  ctx.font=(i===0?'bold ':'')+font+'px monospace';
+  let row='';for(const word of lines[i].split(' ')){const next=row?row+' '+word:word;if(row&&ctx.measureText(next).width>330){rows.push({text:row,i});row=word}else row=next}if(row)rows.push({text:row,i})
+ }
+ const h=font+5;let y=q.y-83-(rows.length-1)*h;
+ for(const {text,i} of rows){ctx.font=(i===0?'bold ':'')+font+'px monospace';const w=ctx.measureText(text).width;
+  ctx.fillStyle='#101818e8';ctx.fillRect(q.x-w/2-6,y-h/2,w+12,h);ctx.fillStyle=i===0?c:i===1?'#f2b99b':'#e5e2d2';ctx.fillText(text,q.x,y);y+=h
+ }ctx.restore()
+}
 function drawGround(){
  const p=game.p;
-drawShipFeatures(game);drawMind(game);for(const q of game.visions)drawVoidMark(q,game.t,false);
+drawShipFeatures(game);drawMind(game);drawEncounterGround(game);for(const q of game.visions)drawVoidMark(q,game.t,false);
 for(const o of game.pickups){if(o.lucid){ctx.strokeStyle='#efffff';ctx.lineWidth=2;ctx.strokeRect(o.x-8,o.y-8,16,16)}rect(o.x-5,o.y-5,10,10,'#0f231c');rect(o.x-3,o.y-4,6,8,'#acdcca');rect(o.x-1,o.y-3,2,5,'#ffffff')}drawPulseRings(game);
  for(const e of game.enemies){
   if(e.elder){drawElder(e,game.t);continue}

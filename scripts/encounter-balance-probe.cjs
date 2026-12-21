@@ -22,7 +22,8 @@ for(let j=0;j<2000&&g.t<115&&mode!=='result';j++){
  if(mode==='encounter'){const e=g.encounters.history.at(-1);let b=buttons.findLast(x=>x.className==='primary');if('${policy}'==='accept'&&b&&!b.disabled){accepted.push(e.id);b.listeners.click()}else buttons.at(-1).listeners.click();buttons=[];continue}
  if(mode==='reactor'){buttons.at(-1).listeners.click();buttons=[];continue}
  if(mode!=='playing')break;
- keys.clear();let [x,y]=[[1280,570],[1280,795],[930,795],[930,500],[930,255],[540,255],[540,600]][dir];let dx=x-p.x,dy=y-p.y;if(Math.hypot(dx,dy)<14)dir=(dir+1)%7;
+ keys.clear();const event=g.encounters?.pending;let [x,y]=[[1280,570],[1280,795],[930,795],[930,500],[930,255],[540,255],[540,600]][dir];if(event&&'${policy}'==='accept'&&event.deck===layoutIndex&&encounterDefs[event.id].cost(g)){x=event.x;y=event.y;if(!accepted.includes(event.id))accepted.push(event.id)}
+ let dx=x-p.x,dy=y-p.y;if(Math.hypot(dx,dy)<14)dir=(dir+1)%7;
  if(Math.abs(dx)>4)keys.add(dx>0?'KeyD':'KeyA');if(Math.abs(dy)>4)keys.add(dy>0?'KeyS':'KeyW');
  if(g.hostileShots.some(q=>dist(p,q)<42)||g.enemies.some(q=>dist(p,q)<45)||g.visions.some(q=>q.left<.13&&dist(q,p)<90))triggerDash();
  buttons=[];step(.04)

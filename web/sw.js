@@ -1,9 +1,9 @@
 'use strict';
 // Only the primary game's own assets are cached. Live rankings and archived versions are never intercepted.
-const CACHE='necronaut-shell-166';
+const CACHE='necronaut-shell-170b1';
 const FILES=['/','/manifest.webmanifest','/icon-192.png','/icon-512.png','/icon-maskable.png',
- '/style.css?v=166','/audio.js?v=166','/leaderboard.js?v=166','/ink.js?v=166','/phaser.js',
- '/game.js?v=166','/room.js?v=166','/hero.js?v=166','/fx.js?v=166','/ship.js?v=166','/app-shell.js?v=166',
+ '/style.css?v=170b1','/audio.js?v=170b1','/leaderboard.js?v=170b1','/ink.js?v=170b1','/phaser.js',
+ '/game.js?v=170b1','/room.js?v=170b1','/hero.js?v=170b1','/fx.js?v=170b1','/ship.js?v=170b1','/app-shell.js?v=170b1',
  '/walk.webp','/mutant.webp','/motion.webp','/bestiary.webp','/machinery.webp','/sections.webp','/miniboss.webp','/centerpieces.webp'];
 const paths=new Set(FILES.map(p=>new URL(p,self.location.origin).pathname));
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES))));
