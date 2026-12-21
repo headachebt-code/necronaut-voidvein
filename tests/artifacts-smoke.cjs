@@ -30,13 +30,13 @@ run('start()');
 assert.equal(run('ownedArtifacts(game).length'),0);
 assert.equal(run('game.speed'),180);
 assert.equal(take('resonator'),true);
-assert.equal(run('game.damageMult'),1.15);
+assert.equal(run('game.damageMult'),1.1);
 assert.equal(take('dashCoil'),true);
 run('triggerDash()');assert.equal(run('game.dashCd'),2.5);
 run('start();game.maxSanity=55;game.sanity=55');
 assert.equal(take('blackHeart'),true);
 assert.equal(run('game.maxSanity'),50);assert.equal(run('game.sanity'),50);
-assert.equal(run('game.damageMult'),1.25);
+assert.equal(run('game.damageMult'),1.2);
 run('game.maxHp=45;game.p.hp=45;game.cooldownMult=.55');
 assert.equal(take('bloodClock'),true);
 assert.equal(run('game.maxHp'),40);assert.equal(run('game.p.hp'),40);
@@ -54,7 +54,7 @@ function coilHits(withRelic){
 }
 assert.equal(coilHits(false),3);
 assert.equal(coilHits(true),4);
-assert.equal(run('game.damageMult'),1.1);
+assert.equal(run('game.damageMult'),1.05);
 // Real offer UI, including skip, no rerolls, and a stale callback while XP chains.
 run('start();globalThis.buttons=[];panel.append=b=>buttons.push(b);game.level=3;game.xp=game.xpNeed+1000;levelUp()');
 assert.ok(run('panel.innerHTML.includes("Выберите артефакт")'));

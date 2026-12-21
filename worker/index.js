@@ -1,5 +1,5 @@
 const ASSETS = __ASSETS__;
-const RANKED_BUILD='0.16.6';
+const RANKED_BUILD='0.17.0-beta.1';
 const headers={'content-type':'application/json; charset=utf-8','cache-control':'no-store','x-content-type-options':'nosniff'};
 const json=(data,status=200)=>new Response(JSON.stringify(data),{status,headers});
 const playerPattern=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
