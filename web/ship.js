@@ -1,48 +1,11 @@
 'use strict';
 // Phaser owns the camera, time, animation tracks and depth-sorted scene.
 // The existing combat simulation uses world units, independently of screen DPI.
-// Original pixel art. Four walking poses and a lit resonator pose.
-function hornJammer(frame){
- const canvas=document.createElement('canvas');canvas.width=56;canvas.height=56;
- const c=canvas.getContext('2d'),dark='#140f1c',deep='#382535',rust='#905244',skin='#ce8763',bone='#f4ce91',violet='#b05bdc',lit='#ffceff';
- const box=(x,y,w,h,col)=>{c.fillStyle=col;c.fillRect(x,y,w,h)};
- function line(x,y,X,Y,w,col){
-  const n=Math.max(1,Math.abs(X-x),Math.abs(Y-y));
-  for(let i=0;i<=n;i++)box(Math.round(x+(X-x)*i/n)-Math.floor(w/2),Math.round(y+(Y-y)*i/n)-Math.floor(w/2),w,w,col)
- }
- function limb(points,col){
-  for(const [w,hue] of [[5,dark],[3,col],[1,skin]])for(let i=2;i<points.length;i+=2)line(...points.slice(i-2,i+2),w,hue);
- }
- const charge=frame===4,stride=[5,0,-5,0,0][frame],bob=[0,1,0,1,2][frame];
- limb([24,32,31-stride,39,27-stride,48,32-stride,49],deep);
- limb([22,33,16+stride,40,15+stride,50,21+stride,50],rust);
- c.translate(0,bob);
- limb([28,21,37,29,36-stride,37,40-stride,40],deep);
- line(22,31,26,20,12,dark);line(22,31,26,20,9,rust);
- line(20,31,24,19,5,deep);
- for(let i=0;i<4;i++){line(24-i,20+i*3,31-i,22+i*3,2,bone);box(22-i,20+i*3,2,2,violet)}
- for(let i=0;i<3;i++){line(23-i*3,20+i*3,18-i*3,14+i*3,4,deep);line(23-i*3,20+i*3,18-i*3,14+i*3,2,charge?lit:violet)}
- limb([20,22,12+stride,31,9+stride,41],rust);
- for(let i=0;i<3;i++)line(8+stride+i*2,41,6+stride+i*3,46-i,1,bone);
- // Neck bracket, tapered brass horn and flared, hollow mouth.
- line(27,19,30,12,6,dark);line(27,19,30,12,3,skin);
- box(22,9,9,8,dark);box(23,10,8,5,rust);box(24,10,4,2,bone);
- for(let x=29;x<=43;x++){
-  const r=3+Math.floor((x-29)*.48),y=13-Math.floor((x-29)/5);
-  box(x,y-r,1,2*r+1,dark);box(x,y-r+1,1,2*r-1,rust);box(x,y-r+2,1,2,skin);box(x,y+1,1,r-1,deep)
- }
- function oval(x,y,rx,ry,hue){
-  for(let i=-ry;i<=ry;i++){const w=Math.round(rx*Math.sqrt(1-i*i/(ry*ry)));box(x-w,y+i,2*w+1,1,hue)}
- }
- oval(44,11,7,11,dark);oval(44,11,6,10,skin);oval(44,11,5,9,bone);oval(45,11,5,8,deep);oval(45,11,4,7,dark);
- oval(43,11,charge?4:2,charge?6:4,charge?violet:'#66367d');oval(43,11,charge?2:1,charge?4:2,charge?lit:'#d488f4');
- box(39,5,2,3,bone);box(39,16,2,2,rust);
- return canvas
-}
 class Ship extends Phaser.Scene {
  preload(){
 
   this.load.image('walk','walk.webp');
+  this.load.spritesheet('jammer','jammer.webp',{frameWidth:128,frameHeight:128});
   this.load.image('mutant','mutant.webp');
   this.load.image('motion','motion.webp');
   this.load.image('bestiary','bestiary.webp');
@@ -150,7 +113,6 @@ class Ship extends Phaser.Scene {
    for(let col=0;col<4;col++){const key='beast'+row+col;this.cut('bestiary',key,col*bw,row*bh,bw,bh);frames.push({key})}
    this.anims.create({key:'beastCycle'+row,frames,frameRate:[12,7,6,8][row],repeat:-1})
   }
-  for(let f=0;f<5;f++)this.textures.addCanvas("horn"+f,hornJammer(f));
   this.props=[];this.refreshProps();
   inkArt.atlas=true;
   inkArt.hero=this.textures.get('walk30').getSourceImage();
@@ -233,9 +195,9 @@ class Ship extends Phaser.Scene {
   }
   if(hero){this.heroPose(o,s);return}
   if(o.jammer){
-   const charging=!game.boss&&o.pulseAt-game.t<=1.25&&!(o.stunUntil>game.t);
-   const frame=charging?4:o.stunUntil>game.t?1:Math.floor(game.t*7)%4;
-   s.stop().setTexture('horn'+frame).setDisplaySize(84,84).setOrigin(.5,.72)
+   const charging=!game.boss&&o.pulseAt>0&&!(o.stunUntil>game.t),fired=o.pulseFxAt!=null&&game.t-o.pulseFxAt<.18;
+   const frame=fired?5:charging?(o.pulseAt-game.t<JAMMER.wind*.45?5:4):o.stunUntil>game.t||o.recoilUntil>game.t?1:Math.floor(game.t*7)%4;
+   s.stop().setTexture('jammer',frame).setDisplaySize(104,104).setOrigin(.5,.92)
     .setFlipX(o.x>game.p.x).setPosition(o.x,o.y).setDepth(o.y).setRotation(0);
    return
   }
@@ -261,7 +223,7 @@ class Ship extends Phaser.Scene {
    if(o.k===0)tileLight(o.x,o.y+6,90,'#406f51',.35)
   }
   for(const [o,s] of this.units){
-   const hero=o===p,r=o.elder?58:hero?22:19,y=o.y+(o.elder?70:hero?7:25);
+   const hero=o===p,r=o.elder?58:hero?22:19,y=o.y+(o.elder?70:hero?7:o.jammer?0:25);
    ctx.fillStyle='#080d0dbb';ctx.beginPath();ctx.ellipse(o.x+3,y,r,r*.29,0,0,7);ctx.fill();
    if(hero){tileLight(p.x,p.y-13,154,game.accepted?'#82609b':'#b88c44',.43);if(game.accepted)mutantEmergence(game)}
 
@@ -283,7 +245,7 @@ class Ship extends Phaser.Scene {
   }
   for(const e of game.enemies){
    if(e.elder||e.mini||e.hp<=0||e.hp>=e.max||!(e.healthUntil>t)||fixtures.some(o=>e.y<o.y&&Math.abs(e.x-o.x)<o.r&&e.y>o.y-o.h))continue;
-   const w=e.special||e.kind==='shellback'||e.kind==='carrier'?40:29,y=e.y-({leech:32,shellback:48,whisperer:70,carrier:46,brood:20}[e.kind]??(e.special?44:34)),ratio=e.hp/e.max;
+   const w=e.jammer||e.special||e.kind==='shellback'||e.kind==='carrier'?40:29,y=e.y-({jammer:98,leech:32,shellback:48,whisperer:70,carrier:46,brood:20}[e.kind]??(e.special?44:34)),ratio=e.hp/e.max;
    ctx.save();ctx.globalAlpha=Math.min(1,(e.healthUntil-t)*3);
    rect(e.x-w/2-1,y-1,w+2,5,'#08100f');rect(e.x-w/2,y,w,3,'#3b2f2b');rect(e.x-w/2,y,w*ratio,3,e.stunUntil>t?'#8fe5df':'#c6a775');ctx.restore()
   }

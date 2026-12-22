@@ -4,7 +4,7 @@ const CACHE='necronaut-shell-170b1';
 const FILES=['/','/manifest.webmanifest','/icon-192.png','/icon-512.png','/icon-maskable.png',
  '/style.css?v=170b1','/audio.js?v=170b1','/leaderboard.js?v=170b1','/ink.js?v=170b1','/phaser.js',
  '/game.js?v=170b1','/room.js?v=170b1','/hero.js?v=170b1','/fx.js?v=170b1','/ship.js?v=170b1','/app-shell.js?v=170b1',
- '/walk.webp','/mutant.webp','/motion.webp','/bestiary.webp','/machinery.webp','/sections.webp','/miniboss.webp','/centerpieces.webp'];
+ '/walk.webp','/jammer.webp','/mutant.webp','/motion.webp','/bestiary.webp','/machinery.webp','/sections.webp','/miniboss.webp','/centerpieces.webp'];
 const paths=new Set(FILES.map(p=>new URL(p,self.location.origin).pathname));
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES))));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('necronaut-shell-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
