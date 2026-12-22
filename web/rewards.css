@@ -15,3 +15,6 @@
 #app #hud #sanityValue{white-space:nowrap;font-variant-numeric:tabular-nums}
 #app #panel button.upgrade .sanityChoicePreview.critical{color:#ffc19d;border-left-color:#ffb379}
 @media(max-height:500px){#app #panel .choiceSanity{padding:6px 8px;gap:4px}#app #panel.levelMenu{gap:7px}#app #panel.levelMenu button.upgrade{padding:8px 10px;gap:4px}}
+
+#app #panel .choiceSanityBuild{grid-column:1/-1;font-size:12px;color:#a5d5c5}
+#app #panel button.stabilization{border-color:#558f82;background:#152b2a}

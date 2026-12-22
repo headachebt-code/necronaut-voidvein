@@ -1,9 +1,9 @@
 'use strict';
 // Only the primary game's own assets are cached. Live rankings and archived versions are never intercepted.
-const CACHE='necronaut-shell-180b2';
+const CACHE='necronaut-shell-190d1';
 const FILES=['/','/manifest.webmanifest','/icon-192.png','/icon-512.png','/icon-maskable.png',
- '/style.css?v=180b2','/rewards.css?v=180b2','/audio.js?v=180b2','/leaderboard.js?v=180b2','/ink.js?v=180b2','/phaser.js',
- '/game.js?v=180b2','/room.js?v=180b2','/hero.js?v=180b2','/fx.js?v=180b2','/ship.js?v=180b2','/app-shell.js?v=180b2',
+ '/style.css?v=190d1','/rewards.css?v=190d1','/audio.js?v=190d1','/leaderboard.js?v=190d1','/ink.js?v=190d1','/phaser.js',
+ '/game.js?v=190d1','/room.js?v=190d1','/hero.js?v=190d1','/fx.js?v=190d1','/ship.js?v=190d1','/app-shell.js?v=190d1',
  '/walk.webp','/jammer.webp','/mutant.webp','/motion.webp','/bestiary.webp','/machinery.webp','/sections.webp','/miniboss.webp','/centerpieces.webp'];
 const paths=new Set(FILES.map(p=>new URL(p,self.location.origin).pathname));
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES))));

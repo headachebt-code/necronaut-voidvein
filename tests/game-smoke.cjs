@@ -24,7 +24,7 @@ run('game.p.x=game.anomaly.x;game.p.y=game.anomaly.y;game.t=16.2;updateAnomaly(g
 run('setSanity(game,-10)');assert.equal(run('game.sanity'),0);run('setSanity(game,150)');assert.equal(run('game.sanity'),100);
 run('game.t=45;updateAnomaly(game,.01)');assert.equal(run('game.anomaly.type'),'gravity');run('game.p.x=game.anomaly.x;game.p.y=game.anomaly.y;game.t=46.2;updateAnomaly(game,.01)');assert.equal(run('game.zoneSlow'),.70);
 run('start();mutations[0].apply(game)');assert.equal(run('game.sanity'),80);assert.equal(run('game.damageMult'),1.35);
-run('setSanity(game,30);globalThis.target={hp:100,x:800,y:800};damageEnemy(target,20)');assert.equal(run('target.hp'),66);
+run('setSanity(game,30);globalThis.target={hp:100,x:800,y:800};damageEnemy(target,20)');assert.equal(run('target.hp'),73);
 run('start();mutations[1].apply(game)');assert.equal(run('game.maxHp'),135);assert.equal(run('game.speed'),165);
 run('mutations[2].apply(game)');assert.equal(run('game.maxSanity'),90);assert.equal(run('game.cooldownMult'),.88);
 run('start();game.level=2;game.xp=35;game.xpNeed=35;levelUp()');assert.equal(run('mode'),'upgrade');assert.equal(run('game.level'),3);

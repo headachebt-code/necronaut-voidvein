@@ -38,13 +38,13 @@ run('game.ghostAt=Infinity;game.nextPool=Infinity;game.depth=59.99;mindStep(game
 console.log('Thresholds, dash, hunter, recovery, continuous minute, transformation and reset passed')
 
 // UI previews and actual effects use the same projection, including max sanity cap and fractional values.
-for(const id of ['eye','parasite','blackHeart','focus'])for(const [n,cap] of [[0,100],[.5,100],[10,100],[20,100],[35,100],[95,100],[55,55],[50,50]]){
+for(const id of ['eye','parasite','blackHeart','focus','stabilize'])for(const [n,cap] of [[0,100],[.5,100],[10,100],[20,100],[35,100],[95,100],[55,55],[50,50]]){
  run(`start();game.maxSanity=${cap};setSanity(game,${n});globalThis.preview=sanityAfterChoice(game,"${id}")`);
  const expected=run('JSON.stringify(preview)');
  assert.ok(run('choiceSanityGauge(game).includes("aria-valuenow")'));
  assert.ok(run(`sanityChoicePreview(game,"${id}").includes("→")`));
  assert.equal(run('game.sanity'),n);
- run(`[...mutations,...artifacts,...upgrades].find(x=>x.id==="${id}").apply(game)`);
+ run(`[...mutations,...artifacts,...upgrades,STABILIZATION].find(x=>x.id==="${id}").apply(game)`);
  assert.equal(run('JSON.stringify({maxSanity:game.maxSanity,sanity:game.sanity})'),expected);
 }
 run('start();setSanity(game,.5)');assert.ok(run('choiceSanityGauge(game).includes("&lt;1 / 100")'));

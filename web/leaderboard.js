@@ -6,5 +6,5 @@ const ranking={
   save(s){if(!this.valid(s))return false;this.nick=s.trim().normalize('NFC');try{localStorage.setItem('vv-nickname',this.nick)}catch{}return true},
   score(seconds,kills,won){return kills*100+seconds+(won?1000:0)},
   async get(){const res=await fetch('/api/leaderboard',{cache:'no-store'});if(!res.ok)throw Error('Рейтинг недоступен');return(await res.json()).entries},
-  async submit(r){const res=await fetch('/api/leaderboard',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({...r,build:'0.18.0-beta.2'})});if(res.status===409){const e=Error('Сборка устарела');e.code='BUILD_OUTDATED';throw e}if(!res.ok)throw Error('Результат не сохранён');return await res.json()}
+  async submit(r){const res=await fetch('/api/leaderboard',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({...r,build:'0.19.0-dev.1'})});if(res.status===409){const e=Error('Сборка устарела');e.code='BUILD_OUTDATED';throw e}if(!res.ok)throw Error('Результат не сохранён');return await res.json()}
 };ranking.init();

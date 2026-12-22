@@ -12,7 +12,7 @@ assert.equal((await req('/')).status,200);assert.equal((await req('/v04/')).stat
 assert.equal((await (await req('/api/leaderboard')).json()).entries.length,0);
 db.prepare('INSERT INTO leaderboard (player_id,nickname,score,seconds,kills,level,won,updated_at) VALUES (?,?,?,?,?,?,?,?)').run('33333333-3333-3333-3333-333333333333','Legacy',1234,34,12,3,0,'2026-12-20T00:00:00Z');
 assert.equal((await(await req('/api/leaderboard')).json()).entries[0].score,1234);
-let a={build:'0.18.0-beta.2',playerId:'11111111-1111-1111-1111-111111111111',nickname:'Tester',seconds:80,kills:30,level:4,won:false};
+let a={build:'0.19.0-dev.1',playerId:'11111111-1111-1111-1111-111111111111',nickname:'Tester',seconds:80,kills:30,level:4,won:false};
 const submit=async payload=>{const res=await req('/api/leaderboard',payload);assert.equal(res.status,200);return res.json()};
 let saved=await submit(a);assert.equal(saved.score,3080);assert.equal(saved.best.score,3080);assert.equal(saved.recordUpdated,true);
 saved=await submit({...a,kills:1});assert.equal(saved.score,180);assert.equal(saved.best.score,3080);assert.equal(saved.recordUpdated,false);
@@ -57,5 +57,5 @@ for(const icon of manifest.icons){
 const sw=await req('/sw.js');assert.equal(sw.status,200);assert.equal(sw.headers.get('cache-control'),'no-cache');
 const swSource=await sw.text();const files=swSource.slice(swSource.indexOf('const FILES='),swSource.indexOf('const paths='));
 for(const [,path] of files.matchAll(/'([^']+)'/g))assert.equal((await req(path)).status,200,path);
-for(const path of ['/','/pixel/']){const html=await(await req(path)).text();assert.match(html,path==='/'?/app-shell\.js\?v=180b2/:/app-shell\.js\?v=166/);assert.match(html,/manifest\.webmanifest/)}
+for(const path of ['/','/pixel/']){const html=await(await req(path)).text();assert.match(html,path==='/'?/app-shell\.js\?v=190d1/:/app-shell\.js\?v=166/);assert.match(html,/manifest\.webmanifest/)}
 console.log('PWA assets: manifest MIME, icon dimensions, service worker cache policy and all shell resources passed');
