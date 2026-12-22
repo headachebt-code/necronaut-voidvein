@@ -1,8 +1,8 @@
-/* Keep decision-critical sanity visible when reward cards scroll. */
+/* Keep health and sanity visible when reward cards scroll. */
 #app #panel .choiceSanity{position:sticky;top:0;z-index:2;display:grid;gap:5px;padding:9px 10px;background:#101e20;border:1px solid #526d62;color:#b8d8ca;box-shadow:0 2px 8px #0008}
 #app #panel .choiceSanityLine{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:12px;row-gap:4px;font:600 14px/1.3 system-ui,sans-serif}
 #app #panel .choiceSanityLine strong{color:#d2e5d8;font-variant-numeric:tabular-nums;white-space:nowrap}
-#app #panel .choiceSanity .sanityTrack{height:6px;margin:0;overflow:hidden}
+#app #panel .choiceSanity .sanityTrack{grid-row:auto;grid-column:auto;height:6px;margin:0;overflow:hidden}
 #app #panel .choiceSanityFill{height:100%;background:#9ad9c7}
 #app #panel .choiceSanity.critical .choiceSanityFill{background:#ffb379}
 #app #panel .choiceSanityLabel{min-width:0;overflow-wrap:anywhere}
@@ -18,3 +18,9 @@
 
 #app #panel .choiceSanityBuild{grid-column:1/-1;font-size:12px;color:#a5d5c5}
 #app #panel button.stabilization{border-color:#558f82;background:#152b2a}
+
+#app #panel .choiceHealth{display:grid;gap:4px;padding-bottom:5px;border-bottom:1px solid #344744;color:#e3c89b}
+#app #panel .choiceHealth .choiceSanityLine strong{color:#e3c89b}
+#app #panel .choiceHealthTrack{height:6px;background:#263531;overflow:hidden}
+#app #panel .choiceHealthFill{height:100%;background:#d3ad75}
+@media(max-height:500px){#app #panel .choiceHealth{gap:3px;padding-bottom:4px}#app #panel .choiceHealthTrack,#app #panel .choiceSanity .sanityTrack{height:4px}}

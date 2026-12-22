@@ -88,9 +88,11 @@ assert.equal(run('game.artifactContainers.length'),0);
 run('start();globalThis.e=enemy("grunt");e.hp=1;damageEnemy(e,100)');assert.equal(run('game.artifactContainers.length'),0);
 // Ordinary upgrades on 3/4/6/8/9; mutations on 5, 10, 15.
 for(const level of [2,3,4,5,6,7,8,9,10,11,15]){
- run(`start();buttons=[];game.level=${level-1};game.sanity=25;game.xp=game.xpNeed;levelUp()`);
+ run(`start();buttons=[];game.level=${level-1};game.sanity=25;game.maxHp=150;game.p.hp=60;game.xp=game.xpNeed;levelUp()`);
  assert.ok(run(`panel.innerHTML.includes("${level%5===0?'Выберите мутацию':'Выберите улучшение'}")`));
  assert.ok(run('panel.innerHTML.includes("25 / 100")'));
+ assert.ok(run('panel.innerHTML.includes("Здоровье (HP)")&&panel.innerHTML.includes("60 / 150")&&panel.innerHTML.includes("width:40%")'));
+ assert.ok(run(`panel.innerHTML.includes('aria-valuemax="150" aria-valuenow="60"')`));
  if(level%5===0){
   assert.equal(run('buttons.filter(b=>b.className==="upgrade mutation").length'),3);
   assert.ok(run('buttons.some(b=>b.innerHTML?.includes("25 / 100 → 5 / 100")&&b.innerHTML?.includes("sanityPreviewState")&&b.innerHTML?.includes("РАСПАД"))'));
@@ -103,13 +105,14 @@ assert.ok(run('equipment(game).includes("Стреляет в ближайшую 
 assert.ok(run('upgrades.find(u=>u.id==="shotgun").desc(game).includes("5 дробин")'));
 console.log('Artifact rarity, physical mini-boss drops, deck persistence, unique choices, caps, skip, sanity preview, new mutation schedule and reset passed');
 // Actual step prioritizes a nearby chest over queued XP; no timer advances during menu.
-run('start();buttons=[];game.spawn=999;game.nextAnomaly=999;game.t=85;game.firstCharger=game.firstSpitter=true;game.introduced={leech:true,shellback:true};game.miniSeen={warden:true};globalThis.e=enemy("warden");e.x=game.p.x;e.y=game.p.y;e.hp=1;damageEnemy(e,100);game.xp=100;step(.025)');
+run('start();buttons=[];game.spawn=999;game.nextAnomaly=999;game.t=85;game.maxHp=160;game.p.hp=80;game.firstCharger=game.firstSpitter=true;game.introduced={leech:true,shellback:true};game.miniSeen={warden:true};globalThis.e=enemy("warden");e.x=game.p.x;e.y=game.p.y;e.hp=1;damageEnemy(e,100);game.xp=100;step(.025)');
 assert.equal(run('mode'),'artifact');
 assert.equal(run('game.level'),1);
 assert.ok(run('panel.innerHTML.includes("КОНТЕЙНЕР СТРАЖА")'));
+assert.ok(run('panel.innerHTML.includes("80 / 160")&&panel.innerHTML.includes("width:50%")'));
 run('buttons[0].listeners.click()');assert.equal(run('mode'),'upgrade');assert.equal(run('game.level'),2);
 run('start()');assert.equal(run('game.artifactContainers.length'),0);assert.equal(run('game.artifactReward'),null);
-assert.match(fs.readFileSync('web/index.html','utf8'),/rewards\.css\?v=190d1/);
-assert.match(fs.readFileSync('web/sw.js','utf8'),/rewards\.css\?v=190d1/);
+assert.match(fs.readFileSync('web/index.html','utf8'),/rewards\.css\?v=190d1hp/);
+assert.match(fs.readFileSync('web/sw.js','utf8'),/rewards\.css\?v=190d1hp/);
 assert.match(fs.readFileSync('web/rewards.css','utf8'),/\.choiceSanity\{position:sticky/);
 assert.match(fs.readFileSync('web/ship.js','utf8'),/drawArtifactContainers\(game\)/);
