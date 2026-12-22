@@ -93,26 +93,28 @@ for(const level of [2,3,4,5,6,7,8,9,10,11,15]){
  assert.ok(run('panel.innerHTML.includes("25 / 100")'));
  assert.ok(run('panel.innerHTML.includes("Здоровье (HP)")&&panel.innerHTML.includes("60 / 150")&&panel.innerHTML.includes("width:40%")'));
  assert.ok(run(`panel.innerHTML.includes('aria-valuemax="150" aria-valuenow="60"')`));
+ assert.ok(run('buttons.every(b=>!b.innerHTML?.includes("sanityChoicePreview")&&!b.innerHTML?.includes("Рассудок после выбора"))'));
  if(level%5===0){
   assert.equal(run('buttons.filter(b=>b.className==="upgrade mutation").length'),3);
-  assert.ok(run('buttons.some(b=>b.innerHTML?.includes("25 / 100 → 5 / 100")&&b.innerHTML?.includes("sanityPreviewState")&&b.innerHTML?.includes("РАСПАД"))'));
-  assert.ok(run('buttons.some(b=>b.innerHTML?.includes("25 / 100 → 25 / 90"))'));
+  assert.ok(run('buttons.some(b=>b.innerHTML?.includes("рассудок −20"))'));
+  assert.ok(run('buttons.some(b=>b.innerHTML?.includes("макс. рассудок −10"))'));
  }
  run('buttons.at(-1).listeners.click()');assert.equal(run('mode'),'playing');assert.equal(run('ownedArtifacts(game).length'),0);
 }
 run('start()');
 assert.ok(run('equipment(game).includes("Стреляет в ближайшую цель")'));
 assert.ok(run('upgrades.find(u=>u.id==="shotgun").desc(game).includes("5 дробин")'));
-console.log('Artifact rarity, physical mini-boss drops, deck persistence, unique choices, caps, skip, sanity preview, new mutation schedule and reset passed');
+console.log('Artifact rarity, physical mini-boss drops, deck persistence, unique choices, caps, skip, compact cards, new mutation schedule and reset passed');
 // Actual step prioritizes a nearby chest over queued XP; no timer advances during menu.
 run('start();buttons=[];game.spawn=999;game.nextAnomaly=999;game.t=85;game.maxHp=160;game.p.hp=80;game.firstCharger=game.firstSpitter=true;game.introduced={leech:true,shellback:true};game.miniSeen={warden:true};globalThis.e=enemy("warden");e.x=game.p.x;e.y=game.p.y;e.hp=1;damageEnemy(e,100);game.xp=100;step(.025)');
 assert.equal(run('mode'),'artifact');
 assert.equal(run('game.level'),1);
 assert.ok(run('panel.innerHTML.includes("КОНТЕЙНЕР СТРАЖА")'));
 assert.ok(run('panel.innerHTML.includes("80 / 160")&&panel.innerHTML.includes("width:50%")'));
+assert.ok(run('buttons.every(b=>!b.innerHTML?.includes("sanityChoicePreview"))'));
 run('buttons[0].listeners.click()');assert.equal(run('mode'),'upgrade');assert.equal(run('game.level'),2);
 run('start()');assert.equal(run('game.artifactContainers.length'),0);assert.equal(run('game.artifactReward'),null);
-assert.match(fs.readFileSync('web/index.html','utf8'),/rewards\.css\?v=190d1hp/);
-assert.match(fs.readFileSync('web/sw.js','utf8'),/rewards\.css\?v=190d1hp/);
+assert.match(fs.readFileSync('web/index.html','utf8'),/rewards\.css\?v=190d1compact/);
+assert.match(fs.readFileSync('web/sw.js','utf8'),/rewards\.css\?v=190d1compact/);
 assert.match(fs.readFileSync('web/rewards.css','utf8'),/\.choiceSanity\{position:sticky/);
 assert.match(fs.readFileSync('web/ship.js','utf8'),/drawArtifactContainers\(game\)/);

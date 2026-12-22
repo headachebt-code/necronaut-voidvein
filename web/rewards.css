@@ -7,13 +7,8 @@
 #app #panel .choiceSanity.critical .choiceSanityFill{background:#ffb379}
 #app #panel .choiceSanityLabel{min-width:0;overflow-wrap:anywhere}
 #app #panel .choiceSanityState{grid-column:1/-1;font-size:12px;letter-spacing:.04em;color:#dec4a2}
-#app #panel button.upgrade .sanityChoicePreview{display:grid;gap:3px;width:100%;margin:2px 0 0;padding:7px 8px;border-left:2px solid #729f8a;background:#101e20;font:500 13px/1.4 system-ui,sans-serif;letter-spacing:0;color:#aed8ca;text-align:left}
-#app #panel button.upgrade .sanityChoicePreview span{font:inherit;color:inherit;letter-spacing:0;overflow-wrap:anywhere}
-#app #panel button.upgrade .sanityPreviewNumbers{font-weight:700;font-variant-numeric:tabular-nums}
-#app #panel button.upgrade .sanityPreviewState{font-size:12px}
 #app #hud #sanityHud>div:first-child{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;white-space:normal}
 #app #hud #sanityValue{white-space:nowrap;font-variant-numeric:tabular-nums}
-#app #panel button.upgrade .sanityChoicePreview.critical{color:#ffc19d;border-left-color:#ffb379}
 @media(max-height:500px){#app #panel .choiceSanity{padding:6px 8px;gap:4px}#app #panel.levelMenu{gap:7px}#app #panel.levelMenu button.upgrade{padding:8px 10px;gap:4px}}
 
 #app #panel .choiceSanityBuild{grid-column:1/-1;font-size:12px;color:#a5d5c5}

@@ -57,7 +57,7 @@ let lastTap=null;function clearInput(){lastTap=null;$('dashMarker').hidden=true;
 function visibleGame(on){gameAudio.setScene(mode==='artifact'?'upgrade':mode);$('app').setAttribute('data-mode',mode);hud.hidden=!on;stick.hidden=true;$('xpHud').hidden=!on;$('sanityHud').hidden=!on;const dynamic=touch()&&settings.dashMode==='dynamic';$('dash').hidden=dynamic;$('dynamicDashStatus').hidden=!dynamic;overlay.hidden=mode==='playing';fit();}
 function btn(label,action,primary=false){const b=document.createElement('button');b.textContent=label;if(primary)b.className='primary';b.addEventListener('click',()=>{unlock();sfx('click');action()});panel.append(b);return b}
 function html(s){panel.innerHTML=s}
-function menu(){setDeck(0);panel.classList.remove('levelMenu');mode='menu';clearInput();game=null;$('app').style.setProperty('--infection','0');$('app').setAttribute('data-corruption','stable');visibleGame(false);html('<div class="menuMark"><div class="sector">СОБОР БЕЗДНЫ / СЕКТОР 07</div><h1 class="wordmark" aria-label="NECRONAUT: VOIDVEIN">NECRONAUT<span class="wordmarkSub">: VOIDVEIN</span></h1><p>Продержись пять минут на борту и убей Иш-Ваала.</p></div>');const form=document.createElement('div');form.className='nickForm';form.innerHTML='<label for="nickname">Никнейм</label><input id="nickname" maxlength="20" autocomplete="off" placeholder="Введите никнейм"><small>Будет виден в общей таблице рекордов.</small><div class="nickError" role="status"></div>';panel.append(form);const nick=form.querySelector('input');nick.value=ranking.nick;nick.oninput=()=>{if(ranking.valid(nick.value))ranking.save(nick.value);form.querySelector('.nickError').textContent=''};btn('Начать забег',()=>{if(!ranking.save(nick.value)){form.querySelector('.nickError').textContent='Никнейм: 2–20 букв, цифр, пробелов, дефисов или подчёркиваний.';nick.focus();return}start()},true);btn('Таблица лидеров',()=>leaderboard('menu'));btn('Управление' ,()=>controls('menu'));btn('Настройки',()=>options('menu'));window.necroShell?.mount(panel,true);panel.insertAdjacentHTML('beforeend','<div class="version">v0.19.0 DEV 1.1　·　СЕКТОР 07</div>')}
+function menu(){setDeck(0);panel.classList.remove('levelMenu');mode='menu';clearInput();game=null;$('app').style.setProperty('--infection','0');$('app').setAttribute('data-corruption','stable');visibleGame(false);html('<div class="menuMark"><div class="sector">СОБОР БЕЗДНЫ / СЕКТОР 07</div><h1 class="wordmark" aria-label="NECRONAUT: VOIDVEIN">NECRONAUT<span class="wordmarkSub">: VOIDVEIN</span></h1><p>Продержись пять минут на борту и убей Иш-Ваала.</p></div>');const form=document.createElement('div');form.className='nickForm';form.innerHTML='<label for="nickname">Никнейм</label><input id="nickname" maxlength="20" autocomplete="off" placeholder="Введите никнейм"><small>Будет виден в общей таблице рекордов.</small><div class="nickError" role="status"></div>';panel.append(form);const nick=form.querySelector('input');nick.value=ranking.nick;nick.oninput=()=>{if(ranking.valid(nick.value))ranking.save(nick.value);form.querySelector('.nickError').textContent=''};btn('Начать забег',()=>{if(!ranking.save(nick.value)){form.querySelector('.nickError').textContent='Никнейм: 2–20 букв, цифр, пробелов, дефисов или подчёркиваний.';nick.focus();return}start()},true);btn('Таблица лидеров',()=>leaderboard('menu'));btn('Управление' ,()=>controls('menu'));btn('Настройки',()=>options('menu'));window.necroShell?.mount(panel,true);panel.insertAdjacentHTML('beforeend','<div class="version">v0.19.0 DEV 1.2　·　СЕКТОР 07</div>')}
 function controls(from){returnMode=from;mode='controls';visibleGame(false);html('<h2>Управление</h2>'+ (touch()?'<p>Коснитесь свободной области арены и тяните палец для перемещения. В динамическом режиме коснитесь арены ещё одним пальцем при удержании джойстика или дважды быстро коснитесь одной области. В фиксированном режиме нажмите кнопку «Рывок». Выбор режима находится в настройках.</p>':'<div class="keys">W A S D / ↑ ← ↓ →</div><p>Перемещение персонажа. Пробел или Shift — рывок. Esc — пауза.</p>')+'<p>Оружие автоматически атакует ближайшего противника в радиусе действия. Ручного прицеливания нет.</p><p>Уходите из круга до вспышки. Разлом выжигает рассудок, гравитация притягивает. Белые кристаллы особых врагов дают +4 очка рассудка. Светлые зоны с крестом и «Якорь сознания» восстанавливают рассудок. Рассудок измеряется в очках (начальный максимум 100). При 70 очках слышен шёпот, при 50 появляются фантомы. Развейте их рывком. При 30 очках и ниже урон Ока Бездны, щупалец и мутационных эволюций +25%, скорость −20%, появляются метки. При 31–70 очках смешанный арсенал (технологическое и биологическое оружие) получает +8% урона. Выбор стабилизации даёт обычному оружию +8% урона при рассудке выше 70. При 10 очках теряете 2 HP каждые 4 с. При нуле входящий урон +50%, преследователь исчезает при восстановлении рассудка. Иш-Ваал приходит в 4:10. Убейте его и доживите до 5:00. Каждый пятый уровень предлагает три мутации или стабилизацию: +25 рассудка, фоновая потеря −15% за выбор (макс. −30%). Страж и Хор оставляют контейнеры: подберите контейнер, чтобы выбрать один из трёх артефактов. Артефакты действуют до конца забега; проклятые имеют цену. События появляются прямо на палубе. Встаньте в светящийся круг и неподвижно удерживайтесь 1,5 с для активации. Бой не останавливается. Цена и награда указаны у объекта. До 4 видов оружия, до 5 уровней каждого. Эволюции активируются автоматически. Рецепты есть в паузе. За забег можно трижды перебросить обычные улучшения.</p><p>Дробовик и импульс отталкивают врагов, дуговой разряд оглушает. Босс невосприимчив к контролю. Рывок защищает от урона, базовая перезарядка — 3 секунды. Страж появляется с '+fmt(MINI_TIMES.warden)+', Хор с '+fmt(MINI_TIMES.choir)+' после победы над Стражем. У Иш-Ваала три фазы; после атаки открывается ядро, урон по нему выше. На реакторе выберите один из четырёх режимов питания. Переходы между отсеками — через подписанные шлюзы. Постойте на светящейся площадке 0,75 с для активации станции; каждая используется один раз. Враги преследуют вас при переходе, а во время боя с боссом шлюзы блокируются. Паразит выжигает рассудок в бирюзовом круге. Панцирник фиксирует направление тарана, затем стоит две секунды: рывком обходите его и бейте в спину с бонусом к урону. У Шепчущего сплошная фиолетовая метка настоящая, тусклые призрачные — обман. Носитель выпускает мелких паразитов при смерти. Глушитель появляется раньше, с 0:55, в том числе рядом с мини-боссами. Он заряжает фиолетовое кольцо: выйдите из него, укройтесь за стеной или прервите заряд оглушением. Попадание замедляет на 35% и наносит урон. Перед рывком таранщик пригибается и оставляет след когтей на пути атаки. Плюющийся враг заряжает сгусток кислоты, его траекторию отмечают брызги. Светящиеся трещины на полу предупреждают об ударе Бездны.</p>');btn('Назад',()=>back(from))}
 function save(){gameAudio.update(settings);try{localStorage.setItem('eh-settings',JSON.stringify(settings))}catch{}}
 function options(from){returnMode=from;mode='settings';visibleGame(false);html('<h2>Настройки</h2>');for(const [k,label] of [['master','Общая громкость'],['music','Музыка'],['effects','Звуковые эффекты']]){const l=document.createElement('label');l.className='setting';l.innerHTML='<span>'+label+'<b>'+settings[k]+'%</b></span><input type="range" min="0" max="100" step="1" value="'+settings[k]+'">';l.querySelector('input').oninput=e=>{settings[k]=+e.target.value;l.querySelector('b').textContent=settings[k]+'%';save()};panel.append(l)}
@@ -431,7 +431,7 @@ function damageEnemy(e,amount,kind='rifle',angle=null,blast=null){if(e.hp<=0)ret
  if(e.lastImpactSound==null||g.t-e.lastImpactSound>.06){sfx('impact');e.lastImpactSound=g.t}
  burst(e.x,e.y,color,kind==='shotgun'?4:5);if(e.hp===0){g.kills++;g.pickups.push({x:e.x,y:e.y,lucid:!!e.special,value:e.xp??(e.elder?60:e.special?32:e.fast?18:24)});burst(e.x,e.y,'#619e7d',12);if(e.kind==='carrier')broodBurst(e,g);if(e.mini)unlockDecks(g,e);sfx('kill')}}
 const upgrades=[
-{id:'rifle',name:'Рельсовая винтовка',desc:g=>'Базовый урон выстрела: '+(20+(g.rifle-1)*5)+' → '+(20+g.rifle*5),apply:g=>g.rifle++},
+{id:'rifle',name:'Рельсовая винтовка',desc:g=>'Базовый урон выстрела +5',apply:g=>g.rifle++},
 {id:'speed',name:'Сапоги контрабандиста',desc:g=>'Скорость передвижения +15',apply:g=>g.speed+=15},
 {id:'hp',name:'Броня абордажника',desc:g=>'Макс. здоровье +20 · лечит 20 HP',apply:g=>{g.maxHp+=20;g.p.hp=Math.min(g.maxHp,g.p.hp+20)}},
 {id:'pulse',name:'Приливная волна',desc:g=>g.pulse?'Урон импульса +8 · отталкивает врагов':'Круговой удар каждые 3 с (базово) · отталкивает врагов',apply:g=>{g.pulse++;g.pulseCd=0}},
@@ -450,7 +450,7 @@ const artifacts=[
  {id:'navigator',rarity:'common',name:'Компас навигатора',desc:'Скорость передвижения +12',apply:g=>g.speed+=12},
  {id:'bonePlate',rarity:'common',name:'Костяная пластина',desc:'Макс. HP +15 · лечит 15 HP',apply:g=>{g.maxHp+=15;g.p.hp=Math.min(g.maxHp,g.p.hp+15)}},
  {id:'resonator',rarity:'rare',name:'Резонатор пустоты',desc:'Бонус к базовому урону +10%',apply:g=>g.damageMult+=.1},
- {id:'dashCoil',rarity:'rare',name:'Катушка рывка',desc:'Перезарядка рывка: 3 → 2,5 с',apply:g=>{}},
+ {id:'dashCoil',rarity:'rare',name:'Катушка рывка',desc:'Перезарядка рывка −0,5 с',apply:g=>{}},
  {id:'quietSeal',rarity:'epic',name:'Печать тишины',desc:'Фоновая потеря рассудка ×0,8 · сочетается со стабилизацией · не защищает от ударов и разломов',apply:g=>{}},
  {id:'arcRelic',rarity:'epic',name:'Грозовой осколок',desc:'Бонус к базовому урону +5% · дуговой разряд поражает на 1 цель больше',apply:g=>g.damageMult+=.05},
  {id:'blackHeart',rarity:'cursed',name:'Чёрное сердце',desc:'Бонус к базовому урону +20% · макс. рассудок −15 (мин. 50)',apply:g=>{g.damageMult+=.2;applySanityChoice(g,'blackHeart')}},
@@ -484,7 +484,7 @@ function stateName(g){
  const n=sanityPoints(g);
  return n===0?'ПСИХОЗ':n<=10?'РАСПАД':n<=30?'БЕЗУМИЕ':n<=50?'ФАНТОМЫ':n<=70?'ШЁПОТ':'РАССУДОК'
 }
-// Shared calculation for the choice preview and the effect actually applied.
+// Sanity changes applied by upgrades, mutations and artifacts.
 const SANITY_CHOICES=Object.freeze({eye:{points:-20},parasite:{cap:-10},blackHeart:{cap:-15},focus:{points:40},stabilize:{points:25}});
 const STABILIZATION=Object.freeze({id:'stabilize',name:'Стабилизация сознания',desc:g=>(g.stabilizations<2?'Фоновая потеря рассудка −15% (макс. −30%) · ':'')+'Восстановить до 25 рассудка'+(!g.stabilizations?' · при рассудке >70 обычное оружие +8% урона':''),apply:g=>{g.stabilizations=Math.min(2,(g.stabilizations||0)+1);applySanityChoice(g,'stabilize')}});
 function backgroundSanityFactor(g){return 1-.15*Math.min(2,g.stabilizations||0)}
@@ -522,13 +522,6 @@ function applySanityChoice(g,id){
  const after=sanityAfterChoice(g,id);
  if(!after)return;
  g.maxSanity=after.maxSanity;setSanity(g,after.sanity)
-}
-function sanityChoicePreview(g,id){
- const after=sanityAfterChoice(g,id);
- if(!after)return '';
- const display=v=>sanityDisplay(v).replace('<','&lt;');
- const state=stateName(after),danger=after.sanity<g.sanity&&after.sanity<=30;
- return '<small class="sanityChoicePreview'+(danger?' critical':'')+'"><span class="sanityPreviewLabel">Рассудок после выбора</span><span class="sanityPreviewNumbers">'+display(g)+' → '+display(after)+'</span>'+(state!==stateName(g)?'<span class="sanityPreviewState">'+state+'</span>':'')+'</small>'
 }
 function choiceHealthGauge(g){
  const hp=clamp(g.p.hp,0,g.maxHp);
@@ -761,7 +754,7 @@ function collectArtifactContainer(g){
  }
  for(const a of drawArtifacts(g)){
   const b=btn('',()=>take(a));b.className='upgrade artifact';b.setAttribute('data-rarity',a.rarity);
-  b.innerHTML='<strong>'+a.name+' · '+rarities[a.rarity].label+'</strong><span>'+a.desc+'</span>'+sanityChoicePreview(g,a.id)
+  b.innerHTML='<strong>'+a.name+' · '+rarities[a.rarity].label+'</strong><span>'+a.desc+'</span>'
  }
  btn('Пропустить',()=>take(null)).className='skip';
  return true
@@ -797,11 +790,11 @@ function offer(g,previous=[]){
   const id=u.id,b=btn('',()=>take(u));
   const hint=recipes[id]?recipe(g,id):Object.keys(recipes).filter(k=>recipes[k][0]===id&&g[k]&&!evolved(g,k)).map(k=>gear[k][0]+' 5 → '+recipes[k][1]).join(' ');
   b.className='upgrade'+(mutation?' mutation':'');
-  b.innerHTML='<strong>'+u.name+(gear[id]?' · '+(g[id]+1)+'/5':'')+'</strong><span>'+u.desc(g)+'</span>'+(hint?'<small>'+hint+'</small>':'')+sanityChoicePreview(g,id)
+  b.innerHTML='<strong>'+u.name+(gear[id]?' · '+(g[id]+1)+'/5':'')+'</strong><span>'+u.desc(g)+'</span>'+(hint?'<small>'+hint+'</small>':'')
  }
  if(mutation&&(g.stabilizations<2||g.sanity<g.maxSanity)){
   const b=btn('',()=>take(STABILIZATION));b.className='upgrade stabilization';
-  b.innerHTML='<strong>'+STABILIZATION.name+'</strong><span>'+STABILIZATION.desc(g)+'</span>'+sanityChoicePreview(g,'stabilize')
+  b.innerHTML='<strong>'+STABILIZATION.name+'</strong><span>'+STABILIZATION.desc(g)+'</span>'
  }
  if(!mutation&&pool.length>3){
   const roll=btn('Перебросить · '+g.rolls+' из 3',()=>{if(g.rolls>0&&mode==='upgrade'){g.rolls--;offer(g,cards)}});

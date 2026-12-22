@@ -57,5 +57,5 @@ for(const icon of manifest.icons){
 const sw=await req('/sw.js');assert.equal(sw.status,200);assert.equal(sw.headers.get('cache-control'),'no-cache');
 const swSource=await sw.text();const files=swSource.slice(swSource.indexOf('const FILES='),swSource.indexOf('const paths='));
 for(const [,path] of files.matchAll(/'([^']+)'/g))assert.equal((await req(path)).status,200,path);
-for(const path of ['/','/pixel/']){const html=await(await req(path)).text();assert.match(html,path==='/'?/app-shell\.js\?v=190d1hp/:/app-shell\.js\?v=166/);assert.match(html,/manifest\.webmanifest/)}
+for(const path of ['/','/pixel/']){const html=await(await req(path)).text();assert.match(html,path==='/'?/app-shell\.js\?v=190d1compact/:/app-shell\.js\?v=166/);assert.match(html,/manifest\.webmanifest/)}
 console.log('PWA assets: manifest MIME, icon dimensions, service worker cache policy and all shell resources passed');

@@ -54,7 +54,8 @@ assert.equal(run('game.sanity'),71); // direct losses unchanged
 run('start();globalThis.buttons=[];panel.append=b=>buttons.push(b);game.level=4;setSanity(game,55);game.xp=game.xpNeed;levelUp()');
 assert.equal(run('buttons.filter(b=>b.className==="upgrade mutation").length'),3);
 assert.equal(run('buttons.filter(b=>b.className==="upgrade stabilization").length'),1);
-assert.ok(run('buttons.find(b=>b.className==="upgrade stabilization").innerHTML.includes("55 / 100 → 80 / 100")'));
+assert.ok(run('buttons.find(b=>b.className==="upgrade stabilization").innerHTML.includes("Восстановить до 25 рассудка")'));
+assert.ok(run('buttons.every(b=>!b.innerHTML?.includes("Рассудок после выбора"))'));
 run('globalThis.stable=buttons.find(b=>b.className==="upgrade stabilization");stable.listeners.click();stable.listeners.click()');
 assert.equal(run('game.stabilizations'),1);
 assert.equal(run('game.sanity'),80);
