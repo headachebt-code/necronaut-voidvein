@@ -16,13 +16,13 @@ assert.ok(run('j.hp>enemyStats("grunt",95).hp&&j.hp<enemyStats("warden",95).hp')
 assert.equal(run('j.hp'),run('j.max'));
 run('game.t=98;j.x=840;j.y=570');
 assert.equal(run('jammerStep(game,j,.01)'),true);
-assert.equal(run('j.pulseAt'),99.4);
+assert.equal(run('j.pulseAt'),99.25);
 assert.equal(run('game.p.hp'),100);
 run('game.t=j.pulseAt;jammerStep(game,j,.01)');
-assert.equal(run('game.p.hp'),92);
-assert.equal(run('game.jammedUntil'),101.65);
+assert.equal(run('game.p.hp'),90);
+assert.equal(run('game.jammedUntil'),101.5);
 assert.equal(run('j.pulseAt'),0);
-run('jammerStep(game,j,.01)');assert.equal(run('game.p.hp'),92);
+run('jammerStep(game,j,.01)');assert.equal(run('game.p.hp'),90);
 for(const avoid of ['dash','range','stun','recoil','wall']){
  spawn();run('game.t=98;j.x=840;j.y=570;jammerStep(game,j,.01);game.t=j.pulseAt');
  if(avoid==='dash')run('game.dashActive=true');
@@ -38,6 +38,29 @@ for(const avoid of ['dash','range','stun','recoil','wall']){
 spawn();run('game.t=98;j.x=950;j.y=570');assert.equal(run('jammerStep(game,j,.01)'),false);
 run('game.t=150;game.spawn=0;game.introduced={leech:true,shellback:true,whisperer:true,carrier:true};game.miniSeen={warden:true,choir:true};spawnWave(game,.01)');
 assert.equal(run('game.enemies.filter(e=>e.jammer).length'),1);
+// Earlier encounter, repeat cooldown, coexistence and shared cap.
+const schedule=t=>run(`start();game.t=${t};game.firstCharger=game.firstSpitter=true;game.introduced={leech:true,shellback:true,whisperer:true,carrier:true};game.miniSeen={warden:true,choir:true};game.spawn=0`);
+schedule(54.99);run('spawnWave(game,.01)');assert.equal(run('game.enemies.some(e=>e.jammer)'),false);
+schedule(55);run('enemy("warden");spawnWave(game,.01)');assert.equal(run('game.enemies.filter(e=>e.jammer).length'),1);
+assert.equal(run('game.nextJammer'),83);
+run('game.enemies.find(e=>e.jammer).hp=0;game.t=82.99;game.spawn=0;spawnWave(game,.01)');
+assert.equal(run('game.enemies.filter(e=>e.jammer&&e.hp>0).length'),0);
+run('game.t=83;game.spawn=0;spawnWave(game,.01)');
+assert.equal(run('game.enemies.filter(e=>e.jammer&&e.hp>0).length'),1);
+schedule(55);run('for(let i=0;i<spawnLimit(game);i++)enemy("grunt");spawnWave(game,.01)');
+assert.equal(run('game.enemies.length'),run('spawnLimit(game)'));
+assert.equal(run('game.enemies.some(e=>e.jammer)'),false);
+schedule(235);run('spawnWave(game,.01)');assert.equal(run('game.enemies.some(e=>e.jammer)'),false);
+schedule(55);run('game.labWeapon=true;spawnWave(game,.01)');assert.equal(run('game.enemies.some(e=>e.jammer)'),false);
+// A brief stun must not postpone the next attack indefinitely.
+spawn();run('game.t=98;j.x=840;j.y=570;jammerStep(game,j,.01);j.stunUntil=99;game.t=98.5;jammerStep(game,j,.01)');
+assert.equal(run('j.pulseAt'),0);
+assert.equal(run('j.pulseReadyAt'),99.35);
+run('game.t=98.9;jammerStep(game,j,.01);game.t=99.35;jammerStep(game,j,.01)');
+assert.equal(run('j.pulseAt'),100.6);
+// The normal simulation loop permits a first pulse under mid-level rifle fire.
+schedule(95);run('game.spawn=999;game.nextAnomaly=Infinity;game.rifle=3;keys.clear();joy={x:0,y:0,id:null};globalThis.j=enemy("jammer");j.x=840;j.y=570;for(let i=0;i<160&&j.hp>0&&j.pulseFxAt==null;i++)step(.025)');
+assert.ok(run('j.hp>0&&j.pulseFxAt!=null'));
 run('game.t=250;awaken(game)');assert.equal(run('game.enemies.some(e=>e.jammer)'),false);
 assert.equal(run('game.jammedUntil'),0);
 run('start()');assert.equal(run('game.jammedUntil'),undefined);

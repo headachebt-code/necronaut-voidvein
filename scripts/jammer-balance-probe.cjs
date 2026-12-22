@@ -29,13 +29,14 @@ for(const scenario of ['fresh','mid-control','late-damage','boss-checkpoint'])fo
  }
  if(scenario!=='fresh'){g.miniSeen={warden:true,choir:g.t>=150};g.defeatedMinis={warden:true};g.firstCharger=g.firstSpitter=true;g.introduced={leech:true,shellback:true,whisperer:g.t>=105,carrier:g.t>=145};g.nextAnomaly=g.t+5}
  let buttons=[];panel.append=b=>buttons.push(b);
- let jammerSpawns=0,jammerExposure=0,maxCount=0,seen=new Set(),accepted=new Set(),aim={x:0,y:0};
+ let jammerSpawns=0,jammerExposure=0,jammerPulses=0,pulseSeen=new Map(),maxCount=0,seen=new Set(),accepted=new Set(),aim={x:0,y:0};
  for(let j=0;j<8500&&g.t<300&&mode!=='result';j++){
   if(mode==='upgrade'||mode==='artifact'||mode==='reactor'){
    const b=buttons.find(x=>String(x.className).startsWith('upgrade'))||buttons.at(-1);if(!b)break;b.listeners.click();buttons=[];continue
   }
   if(mode!=='playing')break;
   for(const e of g.enemies)if(e.jammer&&!seen.has(e)){seen.add(e);jammerSpawns++}
+  for(const e of g.enemies)if(e.jammer&&e.pulseFxAt!=null&&pulseSeen.get(e)!==e.pulseFxAt){pulseSeen.set(e,e.pulseFxAt);jammerPulses++}
   if(g.jammedUntil>g.t)jammerExposure+=.04;
   maxCount=Math.max(maxCount,g.enemies.filter(e=>!e.elder&&e.hp>0).length);
   if(j%4===0){
@@ -63,6 +64,6 @@ for(const scenario of ['fresh','mid-control','late-damage','boss-checkpoint'])fo
   keys.clear();joy={...aim,id:null};if(g.enemies.some(e=>dist(p,e)<43)||g.hostileShots.some(q=>dist(p,q)<32))triggerDash();
   buttons=[];step(.04)
  }
- return {scenario,seed:${seed},seconds:+g.t.toFixed(1),hp:p.hp,sanity:Math.round(g.sanity),kills:g.kills,level:g.level,won:!!g.resultRecord?.won,bossHP:g.boss?.hp??null,jammerSpawns,jammedSeconds:+jammerExposure.toFixed(1),maxCount,events:g.encounters.history.map(e=>e.status)}
+ return {scenario,seed:${seed},seconds:+g.t.toFixed(1),hp:p.hp,sanity:Math.round(g.sanity),kills:g.kills,level:g.level,won:!!g.resultRecord?.won,bossHP:g.boss?.hp??null,jammerSpawns,jammerPulses,jammedSeconds:+jammerExposure.toFixed(1),maxCount,events:g.encounters.history.map(e=>e.status)}
  })()`)))
 }

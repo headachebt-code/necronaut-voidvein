@@ -1,6 +1,6 @@
 {
   "name": "necronaut-voidvein",
-  "version": "0.18.0-beta.1",
+  "version": "0.18.0-beta.2",
   "private": true,
   "description": "NECRONAUT: VOIDVEIN — source export for independent development",
   "engines": {

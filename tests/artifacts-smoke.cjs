@@ -93,7 +93,7 @@ for(const level of [2,3,4,5,6,7,8,9,10,11,15]){
  assert.ok(run('panel.innerHTML.includes("25 / 100")'));
  if(level%5===0){
   assert.equal(run('buttons.filter(b=>b.className==="upgrade mutation").length'),3);
-  assert.ok(run('buttons.some(b=>b.innerHTML?.includes("25 / 100 → 5 / 100 · РАСПАД"))'));
+  assert.ok(run('buttons.some(b=>b.innerHTML?.includes("25 / 100 → 5 / 100")&&b.innerHTML?.includes("sanityPreviewState")&&b.innerHTML?.includes("РАСПАД"))'));
   assert.ok(run('buttons.some(b=>b.innerHTML?.includes("25 / 100 → 25 / 90"))'));
  }
  run('buttons.at(-1).listeners.click()');assert.equal(run('mode'),'playing');assert.equal(run('ownedArtifacts(game).length'),0);
@@ -109,7 +109,7 @@ assert.equal(run('game.level'),1);
 assert.ok(run('panel.innerHTML.includes("КОНТЕЙНЕР СТРАЖА")'));
 run('buttons[0].listeners.click()');assert.equal(run('mode'),'upgrade');assert.equal(run('game.level'),2);
 run('start()');assert.equal(run('game.artifactContainers.length'),0);assert.equal(run('game.artifactReward'),null);
-assert.match(fs.readFileSync('web/index.html','utf8'),/rewards\.css\?v=180b1/);
-assert.match(fs.readFileSync('web/sw.js','utf8'),/rewards\.css\?v=180b1/);
+assert.match(fs.readFileSync('web/index.html','utf8'),/rewards\.css\?v=180b2/);
+assert.match(fs.readFileSync('web/sw.js','utf8'),/rewards\.css\?v=180b2/);
 assert.match(fs.readFileSync('web/rewards.css','utf8'),/\.choiceSanity\{position:sticky/);
 assert.match(fs.readFileSync('web/ship.js','utf8'),/drawArtifactContainers\(game\)/);

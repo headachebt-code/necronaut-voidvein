@@ -48,4 +48,4 @@ for(const id of ['eye','parasite','blackHeart','focus'])for(const [n,cap] of [[0
  assert.equal(run('JSON.stringify({maxSanity:game.maxSanity,sanity:game.sanity})'),expected);
 }
 run('start();setSanity(game,.5)');assert.ok(run('choiceSanityGauge(game).includes("&lt;1 / 100")'));
-run('start();setSanity(game,20)');assert.ok(run('sanityChoicePreview(game,"eye").includes("0 / 100 · ПСИХОЗ")'));
+run('start();setSanity(game,20)');assert.ok(run('sanityChoicePreview(game,"eye").includes("0 / 100")&&sanityChoicePreview(game,"eye").includes("sanityPreviewState")&&sanityChoicePreview(game,"eye").includes("ПСИХОЗ")'));
