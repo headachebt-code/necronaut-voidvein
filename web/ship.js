@@ -137,7 +137,7 @@ class Ship extends Phaser.Scene {
    let dt=Math.min(delta/1000,.1);
    while(dt>0&&mode==='playing'){const part=Math.min(dt,1/40);step(part);dt-=part}
   }
-  gameAudio.tick(mode,!!game?.moving,!!(game?.boss?.hp>0));
+  gameAudio.tick(mode==='artifact'?'upgrade':mode,!!game?.moving,!!(game?.boss?.hp>0));
   if(this.current!==game){
    this.current=game;this.steps.length=0;this.lastStep=0;
    for(const s of this.units.values())s.destroy();
@@ -238,7 +238,7 @@ class Ship extends Phaser.Scene {
   for(const [o] of this.units)if(o.hit>0)tileLight(o.x,o.y,39,'#cfa76a',.36);
   for(const f of game.flashes){const u=1-(t-f.at)/f.life;tileLight(f.x,f.y,f.kind==='shotgun'?94:64,f.evo?'#91e3c3':'#ffb460',u*.45)}
   projectiles();
-  drawEncounterObject(game);jammerArt(game);
+  drawEncounterObject(game);drawArtifactContainers(game);jammerArt(game);
   for(const e of game.enemies){
    if(e.mini||e.elder){if(!fixtures.some(o=>e.y<o.y&&Math.abs(e.x-o.x)<o.r&&e.y>o.y-o.h))bossBodyFx(e,t);}
    else enemyChargeBody(e,t)

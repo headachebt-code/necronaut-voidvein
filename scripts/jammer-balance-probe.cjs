@@ -31,7 +31,7 @@ for(const scenario of ['fresh','mid-control','late-damage','boss-checkpoint'])fo
  let buttons=[];panel.append=b=>buttons.push(b);
  let jammerSpawns=0,jammerExposure=0,maxCount=0,seen=new Set(),accepted=new Set(),aim={x:0,y:0};
  for(let j=0;j<8500&&g.t<300&&mode!=='result';j++){
-  if(mode==='upgrade'||mode==='reactor'){
+  if(mode==='upgrade'||mode==='artifact'||mode==='reactor'){
    const b=buttons.find(x=>String(x.className).startsWith('upgrade'))||buttons.at(-1);if(!b)break;b.listeners.click();buttons=[];continue
   }
   if(mode!=='playing')break;

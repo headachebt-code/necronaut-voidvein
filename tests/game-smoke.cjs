@@ -23,10 +23,10 @@ run('start();game.t=15;updateAnomaly(game,.01)');assert.equal(run('game.anomaly.
 run('game.p.x=game.anomaly.x;game.p.y=game.anomaly.y;game.t=16.2;updateAnomaly(game,1)');assert.ok(run('game.sanity<73&&game.p.hp===88'));
 run('setSanity(game,-10)');assert.equal(run('game.sanity'),0);run('setSanity(game,150)');assert.equal(run('game.sanity'),100);
 run('game.t=45;updateAnomaly(game,.01)');assert.equal(run('game.anomaly.type'),'gravity');run('game.p.x=game.anomaly.x;game.p.y=game.anomaly.y;game.t=46.2;updateAnomaly(game,.01)');assert.equal(run('game.zoneSlow'),.70);
-run('start();mutations[0].apply(game)');assert.equal(run('game.sanity'),80);assert.equal(run('game.damageMult'),1.3);
-run('setSanity(game,30);globalThis.target={hp:100,x:800,y:800};damageEnemy(target,20)');assert.equal(run('target.hp'),67);
-run('start();mutations[1].apply(game)');assert.equal(run('game.maxHp'),130);assert.equal(run('game.speed'),165);
-run('mutations[2].apply(game)');assert.equal(run('game.maxSanity'),90);assert.equal(run('game.cooldownMult'),.9);
+run('start();mutations[0].apply(game)');assert.equal(run('game.sanity'),80);assert.equal(run('game.damageMult'),1.35);
+run('setSanity(game,30);globalThis.target={hp:100,x:800,y:800};damageEnemy(target,20)');assert.equal(run('target.hp'),66);
+run('start();mutations[1].apply(game)');assert.equal(run('game.maxHp'),135);assert.equal(run('game.speed'),165);
+run('mutations[2].apply(game)');assert.equal(run('game.maxSanity'),90);assert.equal(run('game.cooldownMult'),.88);
 run('start();game.level=2;game.xp=35;game.xpNeed=35;levelUp()');assert.equal(run('mode'),'upgrade');assert.equal(run('game.level'),3);
 run('start()');assert.equal(run('game.sanity'),100);assert.equal(run('game.damageMult'),1);
 console.log('v0.3 smoke passed: anomaly cycle, sanity boundaries/modifier, mutations, reset');

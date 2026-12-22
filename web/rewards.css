@@ -1,0 +1,10 @@
+/* Keep decision-critical sanity visible when reward cards scroll. */
+#app #panel .choiceSanity{position:sticky;top:0;z-index:2;display:grid;gap:5px;padding:9px 10px;background:#101e20;border:1px solid #526d62;color:#b8d8ca;box-shadow:0 2px 8px #0008}
+#app #panel .choiceSanityLine{display:flex;align-items:center;justify-content:space-between;gap:8px;font:600 13px/1.25 system-ui,sans-serif}
+#app #panel .choiceSanityLine strong{color:#d2e5d8;font-variant-numeric:tabular-nums;white-space:nowrap}
+#app #panel .choiceSanity .sanityTrack{height:6px;margin:0;overflow:hidden}
+#app #panel .choiceSanityFill{height:100%;background:#9ad9c7}
+#app #panel .choiceSanity.critical .choiceSanityFill{background:#ffb379}
+#app #panel button.upgrade .sanityChoicePreview{margin:0;font:500 12px/1.35 system-ui,sans-serif;letter-spacing:0;color:#aed8ca}
+#app #panel button.upgrade .sanityChoicePreview.critical{color:#ffc19d}
+@media(max-height:500px){#app #panel .choiceSanity{padding:6px 8px;gap:4px}#app #panel.levelMenu{gap:7px}#app #panel.levelMenu button.upgrade{padding:8px 10px;gap:4px}}
