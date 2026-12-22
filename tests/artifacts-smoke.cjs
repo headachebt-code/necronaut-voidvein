@@ -101,6 +101,16 @@ for(const level of [2,3,4,5,6,7,8,9,10,11,15]){
  }
  run('buttons.at(-1).listeners.click()');assert.equal(run('mode'),'playing');assert.equal(run('ownedArtifacts(game).length'),0);
 }
+run('start();game.rifle=5');
+for(const [level, sanity, damage, picks] of [[5,80,1.2,1],[10,60,1.4,2]]){
+ run(`buttons=[];game.level=${level-1};game.xp=game.xpNeed;levelUp();globalThis.eyeCard=buttons.find(b=>b.innerHTML?.includes("Третий глаз"))`);
+ assert.ok(run('eyeCard.innerHTML.includes("+20% · рассудок −20")'));
+ run('eyeCard.listeners.click()');
+ assert.equal(run('game.sanity'),sanity);
+ assert.equal(run('game.damageMult'),damage);
+ assert.equal(run('game.mutations.eye'),picks);
+ assert.equal(run('evolved(game,"rifle")'),true);
+}
 run('start()');
 assert.ok(run('equipment(game).includes("Стреляет в ближайшую цель")'));
 assert.ok(run('upgrades.find(u=>u.id==="shotgun").desc(game).includes("5 дробин")'));

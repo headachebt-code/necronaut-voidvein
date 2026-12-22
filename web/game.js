@@ -439,8 +439,9 @@ const upgrades=[
 {id:'focus',name:'Якорь сознания',desc:g=>'Восстановить до 40 очков рассудка',apply:g=>applySanityChoice(g,'focus')},
 {id:'heal',name:'Настойка смотрителя',desc:g=>'Лечит до 30 HP',apply:g=>g.p.hp=Math.min(g.maxHp,g.p.hp+30)}
 ];
+const THIRD_EYE_DAMAGE_PERCENT=20;
 const mutations=[
-{id:'eye',name:'Третий глаз',desc:g=>'Бонус к базовому урону +35% · рассудок −20',apply:g=>{g.damageMult+=.35;applySanityChoice(g,'eye')}},
+{id:'eye',name:'Третий глаз',desc:g=>`Бонус к базовому урону +${THIRD_EYE_DAMAGE_PERCENT}% · рассудок −20`,apply:g=>{g.damageMult+=THIRD_EYE_DAMAGE_PERCENT/100;applySanityChoice(g,'eye')}},
 {id:'flesh',name:'Чужая плоть',desc:g=>'Макс. HP +35 · лечит 35 HP · скорость −15 (мин. 90)',apply:g=>{g.maxHp+=35;g.p.hp=Math.min(g.maxHp,g.p.hp+35);g.speed=Math.max(90,g.speed-15)}},
 {id:'parasite',name:'Паразит реактора',desc:g=>'Перезарядка автоатак −12% базовой (мин. 50%) · макс. рассудок −10 (мин. 50)',apply:g=>{g.cooldownMult=Math.max(.5,g.cooldownMult-.12);applySanityChoice(g,'parasite')}}
 ];
