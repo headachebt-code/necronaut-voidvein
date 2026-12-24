@@ -9,6 +9,17 @@ vm.runInContext(fs.readFileSync('web/ink.js','utf8'),env);
 vm.runInContext(fs.readFileSync('web/game.js','utf8'),env);
 const run=s=>vm.runInContext(s,env);
 
+run('start();updateHud()');
+assert.equal(run("$('activeBuild').textContent"),'');
+run('game.stabilizations=1;updateHud()');
+assert.match(run("$('activeBuild').textContent"),/Некронавт.*\+8%/);
+run('game.abyss=1;setSanity(game,50);updateHud()');
+assert.match(run("$('activeBuild').textContent"),/Гибрид.*\+8%/);
+run('setSanity(game,30);updateHud()');
+assert.match(run("$('activeBuild').textContent"),/Мутант.*\+25%/);
+run('start();updateHud()');
+assert.equal(run("$('activeBuild').textContent"),'');
+
 const factor=(kind,n)=>run(`setSanity(game,${n});sanityDamageFactor(game,'${kind}')`);
 run('start()');
 assert.equal(factor('rifle',100),1);

@@ -124,7 +124,8 @@ assert.ok(run('panel.innerHTML.includes("80 / 160")&&panel.innerHTML.includes("w
 assert.ok(run('buttons.every(b=>!b.innerHTML?.includes("sanityChoicePreview"))'));
 run('buttons[0].listeners.click()');assert.equal(run('mode'),'upgrade');assert.equal(run('game.level'),2);
 run('start()');assert.equal(run('game.artifactContainers.length'),0);assert.equal(run('game.artifactReward'),null);
-assert.match(fs.readFileSync('web/index.html','utf8'),/rewards\.css\?v=190d1compact/);
-assert.match(fs.readFileSync('web/sw.js','utf8'),/rewards\.css\?v=190d1compact/);
+const rewardStylesheet=fs.readFileSync('web/index.html','utf8').match(/href="(rewards\.css\?v=[^"]+)"/);
+assert.ok(rewardStylesheet);
+assert.ok(fs.readFileSync('web/sw.js','utf8').includes(`'/${rewardStylesheet[1]}'`));
 assert.match(fs.readFileSync('web/rewards.css','utf8'),/\.choiceSanity\{position:sticky/);
 assert.match(fs.readFileSync('web/ship.js','utf8'),/drawArtifactContainers\(game\)/);

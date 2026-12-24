@@ -8,6 +8,45 @@ vm.runInContext('const ranking={nick:"Test",playerId:"11111111-1111-1111-1111-11
 vm.runInContext(fs.readFileSync('web/ink.js','utf8'),env);
 vm.runInContext(fs.readFileSync('web/game.js','utf8'),env);
 const run=s=>vm.runInContext(s,env);
+const crossGate=index=>run(`game.t=Math.max(game.t,game.deckReady||0);game.moving=true;Object.assign(game.p,gates[${index}]);shipStep(game,0);game.moving=false`);
+for(const takeSamples of [false,true]){
+ run('startExpedition();ranking.result={previous:true}');
+ assert.equal(run('deckUnlocked(game,1)&&deckUnlocked(game,3)&&!deckUnlocked(game,2)'),true);
+ run('Object.assign(game.p,expeditionSites.exit);stepExpedition(game,2)');
+ assert.equal(run('mode'),'playing');
+ crossGate(1);
+ assert.equal(run('layoutIndex'),3);
+ assert.ok(run('!blocked(expeditionSites.log.x,expeditionSites.log.y,R)&&nearestCell(expeditionSites.log,R,navField(game.p).d)>=0'));
+ run('Object.assign(game.p,expeditionSites.log);stepExpedition(game,1);game.moving=true;stepExpedition(game,1)');
+ assert.equal(run('game.expedition.hold'),0);
+ run('game.moving=false;stepExpedition(game,1)');
+ assert.equal(run('game.expedition.log'),false);
+ run('stepExpedition(game,1)');
+ crossGate(3);
+ assert.equal(run('layoutIndex'),0);
+ assert.ok(run('!blocked(expeditionSites.exit.x,expeditionSites.exit.y,R)&&nearestCell(expeditionSites.exit,R,navField(game.p).d)>=0'));
+ if(takeSamples){
+  crossGate(3);
+  assert.equal(run('layoutIndex'),1);
+  assert.ok(run('!blocked(expeditionSites.samples.x,expeditionSites.samples.y,R)&&nearestCell(expeditionSites.samples,R,navField(game.p).d)>=0'));
+  run('Object.assign(game.p,expeditionSites.samples);stepExpedition(game,2)');
+  crossGate(1);
+  assert.equal(run('layoutIndex'),0);
+ }
+ assert.equal(run('game.expedition.samples'),takeSamples);
+ run('Object.assign(game.p,expeditionSites.exit);stepExpedition(game,2)');
+ assert.equal(run('mode'),'result');
+ assert.equal(run('game.resultRecord.won'),true);
+ assert.equal(run('ranking.result.previous'),true);
+}
+run('startExpedition();game.t=249.99;step(.02)');
+assert.equal(run('Boolean(game.boss)'),false);
+run('game.t=299.99;step(.02)');
+assert.equal(run('mode'),'result');
+assert.equal(run('game.resultRecord.won'),false);
+run('start();game.t=249.99;step(.02)');
+assert.equal(run('Boolean(game.boss)'),true);
+assert.equal(run('game.expedition'),null);
 run('start();globalThis.a=enemy("shellback");a.x=880;a.y=570;a.dir=Math.PI;a.cd=0;shellbackStep(a,game.p,.025)');
 assert.equal(run('a.state'),'windup');
 run('globalThis.locked=a.dir;game.p.x=980;game.p.y=650;shellbackStep(a,game.p,.83);for(let i=0;i<20;i++)shellbackStep(a,game.p,.025)');
