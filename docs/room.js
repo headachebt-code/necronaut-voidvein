@@ -148,10 +148,10 @@ const fine=detailCanvas.getContext('2d');
  }
  fine.restore()
 })();
-function tileLight(x,y,r,c,alpha){
- ctx.save();ctx.globalAlpha=alpha;ctx.globalCompositeOperation='screen';
- const g=ctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,c);g.addColorStop(1,c+'00');
- ctx.fillStyle=g;ctx.fillRect(x-r,y-r,2*r,2*r);ctx.restore()
+function tileLight(x,y,r,c,alpha,pen=ctx){
+ pen.save();pen.globalAlpha=alpha;pen.globalCompositeOperation='screen';
+ const g=pen.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,c);g.addColorStop(1,c+'00');
+ pen.fillStyle=g;pen.fillRect(x-r,y-r,2*r,2*r);pen.restore()
 }
 function room(t){
  if(paintedDeck!==layoutIndex)makeRoom();
@@ -171,33 +171,33 @@ function room(t){
   if(hue)tileLight(q.x,q.y-38,110,hue,.5+.1*Math.sin(t*3+q.x))
  }
 }
-function pixelAnomaly(a,t){
+function pixelAnomaly(a,t,pen=ctx){
  if(!a)return;
  const age=t-a.arm,armed=age>=0,u=clamp(1+age/1.15,0,1),rift=a.type==='rift',c=rift?'#75deb1':'#eab36b',fade=clamp((a.until-t)*2,0,1);
- ctx.save();ctx.translate(a.x,a.y);ctx.globalAlpha=fade;
- ctx.fillStyle=rift?'#163e363d':'#4e301d44';ctx.beginPath();ctx.arc(0,0,a.r,0,7);ctx.fill();
- pixelRing(0,0,a.r,c,armed?.65:.92,armed?3:4);
+ pen.save();pen.translate(a.x,a.y);pen.globalAlpha=fade;
+ pen.fillStyle=rift?'#163e363d':'#4e301d44';pen.beginPath();pen.arc(0,0,a.r,0,7);pen.fill();
+ pixelRing(0,0,a.r,c,armed?.65:.92,armed?3:4,0,pen);
  if(!armed){
-  pixelRing(0,0,a.r*u,c,.75,3);
-  for(let j=0;j<8;j++){let a=j*Math.PI/4+t*.32;fxSprite('shard',Math.cos(a)*aRadius(u),Math.sin(a)*aRadius(u),1.3,a,'arc',u*.7)}
-  ctx.restore();return
+  pixelRing(0,0,a.r*u,c,.75,3,0,pen);
+  for(let j=0;j<8;j++){let a=j*Math.PI/4+t*.32;fxSprite('shard',Math.cos(a)*aRadius(u),Math.sin(a)*aRadius(u),1.3,a,'arc',u*.7,pen)}
+  pen.restore();return
  }
  const phase=age*2;
  if(rift){
   // A split in the steel floor widens into a layered, jagged fissure.
   const pts=[];for(let j=0;j<=20;j++){const x=-78+j*7.8,y=Math.sin(j*2.1)*9-j*2.1+19;pts.push([x,y])}
-  ctx.beginPath();pts.forEach(([x,y],j)=>j?ctx.lineTo(x,y-5-8*Math.sin(j*Math.PI/20)):ctx.moveTo(x,y-5));
-  [...pts].reverse().forEach(([x,y],j)=>ctx.lineTo(x,y+5+10*Math.sin(j*Math.PI/20)));ctx.closePath();ctx.fillStyle='#061310';ctx.fill();
+  pen.beginPath();pts.forEach(([x,y],j)=>j?pen.lineTo(x,y-5-8*Math.sin(j*Math.PI/20)):pen.moveTo(x,y-5));
+  [...pts].reverse().forEach(([x,y],j)=>pen.lineTo(x,y+5+10*Math.sin(j*Math.PI/20)));pen.closePath();pen.fillStyle='#061310';pen.fill();
   for(let j=1;j<pts.length;j++){
-   const [x,y]=pts[j];fxSprite('shard',x,y,1.5+Math.sin(j+phase)*.3,-.45,'voidrail',.9);
+   const [x,y]=pts[j];fxSprite('shard',x,y,1.5+Math.sin(j+phase)*.3,-.45,'voidrail',.9,pen);
   }
-  for(let j=0;j<25;j++){const f=(age*.9+j*.618)%1,x=Math.sin(j*11)*75,y=Math.cos(j*7)*30-f*47;fxSprite('spark',x,y,1.2+(1-f)*.6,j,'arc',1-f)}
+  for(let j=0;j<25;j++){const f=(age*.9+j*.618)%1,x=Math.sin(j*11)*75,y=Math.cos(j*7)*30-f*47;fxSprite('spark',x,y,1.2+(1-f)*.6,j,'arc',1-f,pen)}
  }else{
-  ctx.beginPath();ctx.arc(0,0,23+Math.sin(phase*2)*3,0,7);ctx.fillStyle='#030909';ctx.fill();
-  pixelRing(0,0,25,'#e7b978',.9,3);
-  for(let j=0;j<48;j++){const f=(j*.618-age*.56%1+1)%1,r=25+f*70,angle=j*2.39-phase-f*4;fxSprite('shard',Math.cos(angle)*r,Math.sin(angle)*r,1+f*.6,angle+Math.PI/2,'spit',.35+f*.6)}
+  pen.beginPath();pen.arc(0,0,23+Math.sin(phase*2)*3,0,7);pen.fillStyle='#030909';pen.fill();
+  pixelRing(0,0,25,'#e7b978',.9,3,0,pen);
+  for(let j=0;j<48;j++){const f=(j*.618-age*.56%1+1)%1,r=25+f*70,angle=j*2.39-phase-f*4;fxSprite('shard',Math.cos(angle)*r,Math.sin(angle)*r,1+f*.6,angle+Math.PI/2,'spit',.35+f*.6,pen)}
  }
- tileLight(0,0,115,rift?'#358e73':'#ae6a31',.38+.09*Math.sin(phase*4));ctx.restore()
+ tileLight(0,0,115,rift?'#358e73':'#ae6a31',.38+.09*Math.sin(phase*4),pen);pen.restore()
 }
 function aRadius(u){return 25+70*u}
 
@@ -238,17 +238,25 @@ function drawShipFeatures(g){
   ctx.fillStyle='#0d1518ee';ctx.fillRect(q.x-ctx.measureText(label).width/2-8,q.y-50,ctx.measureText(label).width+16,22);
   ctx.fillStyle=c;ctx.fillText(label,q.x,q.y-39);
  }
- const e=g.shipEvent;
- if(e){
-  const active=g.t>=e.arm,c=e.type==='arc'?'#f4c478':e.type==='cryo'?'#92dceb':'#efb08c';
-  ctx.save();ctx.globalAlpha=active?.4:.25;ctx.fillStyle=c;ctx.beginPath();ctx.arc(e.x,e.y,e.r+R,0,Math.PI*2);ctx.fill();ctx.restore();
-  pixelRing(e.x,e.y,e.r+R,c,.94,4);
-  for(let i=0;i<12;i++){
-   const a=i*Math.PI/6+g.t*.35,r=active?(i*23+g.t*36)%e.r:e.r*.72;
-   const x=e.x+Math.cos(a)*r,y=e.y+Math.sin(a)*r;
-   fxSprite(e.type==='arc'?'spark':'smoke',x,y,active?3:1.5,a,e.type==='arc'?'danger':e.type==='cryo'?'arc':'smoke',active?.85:.6)
-  }
-  if(active)tileLight(e.x,e.y,e.r,c,.45);
- }
+ drawShipHazard(g.shipEvent,g.t);
  ctx.restore()
+}
+function drawShipHazard(e,t,pen=ctx){
+ if(!e)return;
+ const active=t>=e.arm;
+ const color=e.type==='arc'?'#f4c478':e.type==='cryo'?'#92dceb':'#efb08c';
+ pen.save();
+ pen.globalAlpha=active?.4:.25;
+ pen.fillStyle=color;
+ pen.beginPath();
+ pen.arc(e.x,e.y,e.r+R,0,Math.PI*2);
+ pen.fill();
+ pen.restore();
+ pixelRing(e.x,e.y,e.r+R,color,.94,4,0,pen);
+ for(let i=0;i<12;i++){
+  const a=i*Math.PI/6+t*.35,r=active?(i*23+t*36)%e.r:e.r*.72;
+  const x=e.x+Math.cos(a)*r,y=e.y+Math.sin(a)*r;
+  fxSprite(e.type==='arc'?'spark':'smoke',x,y,active?3:1.5,a,e.type==='arc'?'danger':e.type==='cryo'?'arc':'smoke',active?.85:.6,pen);
+ }
+ if(active)tileLight(e.x,e.y,e.r,color,.45,pen);
 }

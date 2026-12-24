@@ -25,12 +25,12 @@ const fieldGuide={
   {id:'reactor',detail:'Отдайте 12 рассудка. На 15 секунд интервал атак сокращается на 15%, а фоновая потеря рассудка растёт на 50%.',advice:'Активируйте, когда короткое окно частых атак поможет против группы или босса.'},
  ],
  hazards:[
-  {id:'rift',name:'Разлом',diagram:'rift',detail:'Бирюзовая трещина выжигает рассудок и периодически ранит внутри круга.',advice:'Уходите из круга, пока трещина заряжается.'},
-  {id:'gravity',name:'Притяжение',diagram:'gravity',detail:'Янтарный вихрь тянет к центру. Внутри зоны замедляет и наносит урон.',advice:'Двигайтесь наружу, при необходимости рывком.'},
-  {id:'voidMark',name:'Метка Бездны',diagram:'voidMark',detail:'При рассудке 30 и ниже под героем могут появляться светящиеся трещины с отложенным ударом.',advice:'Покиньте отмеченное место до вспышки.'},
-  {id:'cryo',name:'Утечка хладагента',diagram:'cryo',detail:'Аварийная зона Медблока. После предупреждения замедляет и ранит внутри круга.',advice:'Обходите зону, пока она не рассеется.'},
-  {id:'steam',name:'Выброс пара',diagram:'steam',detail:'Опасная область в Грузовом отсеке. Урон начинается после предупреждения.',advice:'Смените маршрут, когда видите заряжающийся круг.'},
-  {id:'arc',name:'Перегрузка',diagram:'arc',detail:'Электрический выброс в Реакторе. Выбор режима питания отключает новые перегрузки в отсеке.',advice:'Не стойте в кольце во время разряда.'},
+  {id:'rift',name:'Разлом',detail:'Бирюзовая трещина выжигает рассудок и периодически ранит внутри круга.',advice:'Уходите из круга, пока трещина заряжается.'},
+  {id:'gravity',name:'Притяжение',detail:'Янтарный вихрь тянет к центру. Внутри зоны замедляет и наносит урон.',advice:'Двигайтесь наружу, при необходимости рывком.'},
+  {id:'voidMark',name:'Метка Бездны',detail:'При рассудке 30 и ниже под героем могут появляться светящиеся трещины с отложенным ударом.',advice:'Покиньте отмеченное место до вспышки.'},
+  {id:'cryo',name:'Утечка хладагента',detail:'Аварийная зона Медблока. После предупреждения замедляет и ранит внутри круга.',advice:'Обходите зону, пока она не рассеется.'},
+  {id:'steam',name:'Выброс пара',detail:'Опасная область в Грузовом отсеке. Урон начинается после предупреждения.',advice:'Смените маршрут, когда видите заряжающийся круг.'},
+  {id:'arc',name:'Перегрузка',detail:'Электрический выброс в Реакторе. Выбор режима питания отключает новые перегрузки в отсеке.',advice:'Не стойте в кольце во время разряда.'},
  ],
 };
 
@@ -88,7 +88,7 @@ function fieldGuideCard(entry,section){
   if(pen){
    pen.translate(96,72);
    if(section==='events')drawEncounterProp(pen,entry.id,.65);
-   else if(entry.diagram)paintGuideHazard(pen,entry.diagram);
+   else if(section==='hazards')paintGuideHazard(pen,entry.id);
    else{
     pen.scale(2,2);
     drawMindGhost(pen,0,0,.18,entry.id==='hunter');
@@ -127,48 +127,15 @@ function paintGuideSprite(portrait){
  pen.drawImage(image,frame.cutX,frame.cutY,frame.cutWidth,frame.cutHeight,(portrait.width-w)/2,(portrait.height-h)/2,w,h);
 }
 
-const guideHazardArt={
- rift:{color:'#75deb1',glyph:'crack'},
- gravity:{color:'#eab36b',glyph:'vortex'},
- voidMark:{color:'#bd88e5',glyph:'crack'},
- cryo:{color:'#94ddf7',glyph:'vapor'},
- steam:{color:'#e2b89b',glyph:'vapor'},
- arc:{color:'#eed18c',glyph:'crack'},
-};
-
 function paintGuideHazard(pen,id){
- const {color,glyph}=guideHazardArt[id];
- pen.strokeStyle=color;
- pen.fillStyle=color;
- pen.lineWidth=2;
- pen.globalAlpha=.7;
- pen.beginPath();
- pen.ellipse(0,9,62,44,0,0,Math.PI*2);
- pen.stroke();
- pen.globalAlpha=1;
- if(glyph==='crack'){
-  pen.beginPath();
-  pen.moveTo(-46,30);
-  pen.lineTo(-19,10);
-  pen.lineTo(-26,-5);
-  pen.lineTo(9,0);
-  pen.lineTo(22,-26);
-  pen.lineTo(48,-32);
-  pen.moveTo(9,0);
-  pen.lineTo(29,18);
-  pen.lineTo(44,16);
-  pen.stroke();
- }else if(glyph==='vortex'){
-  for(let i=0;i<40;i++){
-   const a=i*.42,r=5+i;
-   pen.fillRect(Math.cos(a)*r,Math.sin(a)*r*.77+8,3,3);
-  }
- }else{
-  for(const column of [-23,0,23]){
-   for(let row=0;row<6;row++){
-    pen.globalAlpha=1-row*.13;
-    pen.fillRect(column+(row%3-1)*5,18-row*9,12-row,7);
-   }
-  }
+ const t=2.4;
+ if(id==='voidMark'){
+  pen.scale(.82,.82);
+  drawVoidMark({x:0,y:0,r:72,left:.2},t,false,pen);
+  return;
  }
+ pen.scale(.57,.57);
+ const zone={x:0,y:0,r:id==='steam'?88:100,type:id,arm:1.15,until:8};
+ if(id==='rift'||id==='gravity')pixelAnomaly(zone,t,pen);
+ else drawShipHazard(zone,t,pen);
 }

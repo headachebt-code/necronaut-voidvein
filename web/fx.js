@@ -27,21 +27,21 @@ const palettes={
  arc:['#15383e','#35777d','#77cdd6','#c0f3ef','#ffffff']
 };
 const fxAtlas=new Map();
-function fxSprite(key,x,y,size,a=0,pal=key,alpha=1){
+function fxSprite(key,x,y,size,a=0,pal=key,alpha=1,pen=ctx){
  const id=key+':'+pal;let art=fxAtlas.get(id);
  if(!art){const rows=FX[key],c=document.createElement('canvas');c.width=Math.max(...rows.map(r=>r.length));c.height=rows.length;const p=c.getContext('2d'),colors=palettes[pal]||palettes[key];
   rows.forEach((row,j)=>[...row].forEach((ch,i)=>{const v='-.+#@'.indexOf(ch);if(v!==-1){p.fillStyle=colors[v];p.fillRect(i,j,1,1)}}));art=c;fxAtlas.set(id,c)
  }
- ctx.save();ctx.imageSmoothingEnabled=false;ctx.globalAlpha*=alpha;ctx.translate(Math.round(x),Math.round(y));ctx.rotate(a);
- const w=art.width*size,h=art.height*size;ctx.drawImage(art,-w/2,-h/2,w,h);ctx.restore()
+ pen.save();pen.imageSmoothingEnabled=false;pen.globalAlpha*=alpha;pen.translate(Math.round(x),Math.round(y));pen.rotate(a);
+ const w=art.width*size,h=art.height*size;pen.drawImage(art,-w/2,-h/2,w,h);pen.restore()
 }
-function pixelRing(x,y,r,c,alpha=1,thick=3,phase=0){
- if(r<2)return;ctx.save();ctx.globalAlpha*=alpha;ctx.fillStyle=c;
+function pixelRing(x,y,r,c,alpha=1,thick=3,phase=0,pen=ctx){
+ if(r<2)return;pen.save();pen.globalAlpha*=alpha;pen.fillStyle=c;
  const n=Math.max(12,Math.ceil(2*Math.PI*r/3.2));for(let i=0;i<n;i++){
   const a=i/n*Math.PI*2+phase;
-  ctx.fillRect(Math.round((x+Math.cos(a)*r)/2)*2,Math.round((y+Math.sin(a)*r)/2)*2,thick,thick)
+  pen.fillRect(Math.round((x+Math.cos(a)*r)/2)*2,Math.round((y+Math.sin(a)*r)/2)*2,thick,thick)
  }
- ctx.restore()
+ pen.restore()
 }
 function drawPulseRings(g){
  for(const r of g.rings){
@@ -226,27 +226,27 @@ function bossBodyFx(b,t){
   rect(b.x-w/2,by,w*b.hp/b.max,6,recover?'#9ce5cf':'#d0a4e4');
  }
 }
-function drawVoidMark(q,t,elder){
+function drawVoidMark(q,t,elder,pen=ctx){
  const total=q.total??(elder?.95:1),f=clamp(1-q.left/total,0,1),r=q.r,pal=elder?'spit':'shard',color=elder?'#e9a369':'#c5addc';
- ctx.save();ctx.translate(q.x,q.y);
- ctx.fillStyle=elder?'#9a482b75':'#744a9175';ctx.beginPath();ctx.arc(0,0,r,0,7);ctx.fill();
+ pen.save();pen.translate(q.x,q.y);
+ pen.fillStyle=elder?'#9a482b75':'#744a9175';pen.beginPath();pen.arc(0,0,r,0,7);pen.fill();
  // Solid pixel rim, then broken chitin texture. Exact attack radius.
- pixelRing(0,0,r-2,'#211b23',.95,6);pixelRing(0,0,r-2,color,.9,3);
+ pixelRing(0,0,r-2,'#211b23',.95,6,0,pen);pixelRing(0,0,r-2,color,.9,3,0,pen);
  const count=Math.ceil(r*.58);
  for(let i=0;i<count;i++){
   const a=i/count*Math.PI*2,s=1.2+Math.sin(i*47)*.38;
-  fxSprite('shard',Math.cos(a)*r,Math.sin(a)*r,s,a+Math.PI/2,pal,.68+f*.32)
+  fxSprite('shard',Math.cos(a)*r,Math.sin(a)*r,s,a+Math.PI/2,pal,.68+f*.32,pen)
  }
  for(let i=0;i<7;i++){
   const a=i*Math.PI*2/7+.3*Math.sin(i*23),len=r*(.36+f*.62);
   for(let j=1;j<=7;j++){
    const u=j/7,off=Math.sin(j*2+i*12)*9*u,x=Math.cos(a)*len*u-Math.sin(a)*off,y=Math.sin(a)*len*u+Math.cos(a)*off;
-   fxSprite('shard',x,y,1.1+f*.7,a+.3,pal,.6+f*.4)
+   fxSprite('shard',x,y,1.1+f*.7,a+.3,pal,.6+f*.4,pen)
   }
  }
- fxSprite('spark',0,0,2+f*3.6,t*1.5,pal,.45+f*.55);
- if(f>.67)tileLight(0,0,r, color, .32*(f-.67)/.33);
- ctx.restore()
+ fxSprite('spark',0,0,2+f*3.6,t*1.5,pal,.45+f*.55,pen);
+ if(f>.67)tileLight(0,0,r, color, .32*(f-.67)/.33,pen);
+ pen.restore()
 }
 // Separate organic tentacle from the normal weapon: thick roots, visible segments,
 // hook-shaped tip, a rapid extension and retraction.

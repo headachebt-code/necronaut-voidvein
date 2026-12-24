@@ -13,9 +13,13 @@ assert.equal(run('fieldGuide.events.map(x=>x.id).join()'),run('Object.keys(encou
 for(const kind of ['grunt','fast','charger','spitter','leech','shellback','whisperer','carrier','jammer','brood','warden','choir','elder','phantom','hunter']){
  assert.ok(run(`fieldGuide.enemies.some(entry=>entry.id===${JSON.stringify(kind)})`));
 }
-run(`{
+run(`
  let paintings=0;
- const pen=new Proxy({}, { get:(obj,key)=>obj[key]??(()=>{paintings++}) });
+ const paintColors=new Set();
+ const pen=new Proxy({createRadialGradient:()=>({addColorStop(){}})}, {
+   get:(obj,key)=>obj[key]??(()=>{paintings++}),
+   set(obj,key,value){if(key==='fillStyle')paintColors.add(value);obj[key]=value;return true}
+ });
  document.createElement=()=>({
    dataset:{},children:[],setAttribute(){},append(...children){this.children.push(...children)},
    addEventListener(){},getContext:()=>pen
@@ -23,18 +27,25 @@ run(`{
  runtime={textures:{exists:()=>true,getFrame:()=>({
    source:{image:{}},cutX:0,cutY:0,cutWidth:32,cutHeight:32
  })},scale:{resize(){}}};
+`);
+for(const file of ['room.js','fx.js'])vm.runInContext(fs.readFileSync('web/'+file,'utf8'),env);
+run(`
  globalThis.guideCards=Object.entries(fieldGuide).flatMap(([section,entries])=>entries.map(entry=>{
    const previous=paintings;
+   paintColors.clear();
    const card=fieldGuideCard(entry,section);
-   return {id:entry.id,title:card.children[1].textContent,painted:paintings>previous,stroke:pen.strokeStyle};
+   return {id:entry.id,title:card.children[1].textContent,painted:paintings>previous,stroke:pen.strokeStyle,colors:[...paintColors]};
  }));
  for(const section of Object.keys(fieldGuide))openFieldGuide(section);
  runtime=undefined;
-}`);
+`);
 assert.equal(run('guideCards.length'),25);
 assert.equal(run('guideCards.every(card=>card.title&&card.painted)'),true);
 assert.equal(run('guideCards.find(card=>card.id==="phantom").stroke'),'#c7ffe6');
 assert.equal(run('guideCards.find(card=>card.id==="hunter").stroke'),'#ffbc7f');
+for(const [id,color] of Object.entries({rift:'#75deb1',gravity:'#eab36b',voidMark:'#c5addc',cryo:'#92dceb',steam:'#efb08c',arc:'#f4c478'})){
+ assert.ok(run(`guideCards.find(card=>card.id===${JSON.stringify(id)}).colors.includes(${JSON.stringify(color)})`),`Arena palette for ${id}`);
+}
 assert.equal(run('mode'),'fieldGuide');
 for(const filename of ['bestiary.js','bestiary.css']){
  assert.equal(fs.readFileSync('web/'+filename,'utf8'),fs.readFileSync('docs/'+filename,'utf8'));
