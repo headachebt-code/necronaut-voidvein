@@ -57,7 +57,7 @@ let lastTap=null;function clearInput(){lastTap=null;$('dashMarker').hidden=true;
 function visibleGame(on){gameAudio.setScene(mode==='artifact'?'upgrade':mode);$('app').setAttribute('data-mode',mode);hud.hidden=!on;stick.hidden=true;$('xpHud').hidden=!on;$('sanityHud').hidden=!on;const dynamic=touch()&&settings.dashMode==='dynamic';$('dash').hidden=dynamic;$('dynamicDashStatus').hidden=!dynamic;overlay.hidden=mode==='playing';fit();}
 function btn(label,action,primary=false){const b=document.createElement('button');b.textContent=label;if(primary)b.className='primary';b.addEventListener('click',()=>{unlock();sfx('click');action()});panel.append(b);return b}
 function html(s){panel.innerHTML=s}
-function menu(){setDeck(0);panel.classList.remove('levelMenu');mode='menu';clearInput();game=null;$('app').style.setProperty('--infection','0');$('app').setAttribute('data-corruption','stable');visibleGame(false);html('<div class="menuMark"><div class="sector">СОБОР БЕЗДНЫ / СЕКТОР 07</div><h1 class="wordmark" aria-label="NECRONAUT: VOIDVEIN">NECRONAUT<span class="wordmarkSub">: VOIDVEIN</span></h1><p>Продержись пять минут на борту и убей Иш-Ваала.</p></div>');const form=document.createElement('div');form.className='nickForm';form.innerHTML='<label for="nickname">Никнейм</label><input id="nickname" maxlength="20" autocomplete="off" placeholder="Введите никнейм"><small>Рекорды сохраняются только в этом браузере.</small><div class="nickError" role="status"></div>';panel.append(form);const nick=form.querySelector('input');nick.value=ranking.nick;nick.oninput=()=>{if(ranking.valid(nick.value))ranking.save(nick.value);form.querySelector('.nickError').textContent=''};btn('Начать забег',()=>{if(!ranking.save(nick.value)){form.querySelector('.nickError').textContent='Никнейм: 2–20 букв, цифр, пробелов, дефисов или подчёркиваний.';nick.focus();return}start()},true);btn('Экспедиция · Чёрный ящик',()=>expeditionBrief(nick));btn('Локальный рейтинг',()=>leaderboard('menu'));btn('Бестиарий',()=>openFieldGuide());btn('Управление' ,()=>controls('menu'));btn('Настройки',()=>options('menu'));window.necroShell?.mount(panel,true);panel.insertAdjacentHTML('beforeend','<div class="version">v0.19.0 DEV 1.8　·　PAGES</div>')}
+function menu(){setDeck(0);panel.classList.remove('levelMenu');mode='menu';clearInput();game=null;$('app').style.setProperty('--infection','0');$('app').setAttribute('data-corruption','stable');visibleGame(false);html('<div class="menuMark"><div class="sector">СОБОР БЕЗДНЫ / СЕКТОР 07</div><h1 class="wordmark" aria-label="NECRONAUT: VOIDVEIN">NECRONAUT<span class="wordmarkSub">: VOIDVEIN</span></h1><p>Продержись пять минут на борту и убей Иш-Ваала.</p></div>');const form=document.createElement('div');form.className='nickForm';form.innerHTML='<label for="nickname">Никнейм</label><input id="nickname" maxlength="20" autocomplete="off" placeholder="Введите никнейм"><small>Рекорды сохраняются только в этом браузере.</small><div class="nickError" role="status"></div>';panel.append(form);const nick=form.querySelector('input');nick.value=ranking.nick;nick.oninput=()=>{if(ranking.valid(nick.value))ranking.save(nick.value);form.querySelector('.nickError').textContent=''};btn('Начать забег',()=>{if(!ranking.save(nick.value)){form.querySelector('.nickError').textContent='Никнейм: 2–20 букв, цифр, пробелов, дефисов или подчёркиваний.';nick.focus();return}start()},true);btn('Экспедиция · Чёрный ящик',()=>expeditionBrief(nick));btn('Локальный рейтинг',()=>leaderboard('menu'));btn('Бестиарий',()=>openFieldGuide());btn('Управление' ,()=>controls('menu'));btn('Настройки',()=>options('menu'));window.necroShell?.mount(panel,true);panel.insertAdjacentHTML('beforeend','<div class="version">v0.19.0 DEV 1.9　·　PAGES</div>')}
 function controls(from){returnMode=from;mode='controls';visibleGame(false);html('<h2>Управление</h2>'+ (touch()?'<p>Коснитесь свободной области арены и тяните палец для перемещения. В динамическом режиме коснитесь арены ещё одним пальцем при удержании джойстика или дважды быстро коснитесь одной области. В фиксированном режиме нажмите кнопку «Рывок». Выбор режима находится в настройках.</p>':'<div class="keys">W A S D / ↑ ← ↓ →</div><p>Перемещение персонажа. Пробел или Shift — рывок. Esc — пауза.</p>')+'<p>Оружие автоматически атакует ближайшего противника в радиусе действия. Ручного прицеливания нет.</p><p>Уходите из круга до вспышки. Разлом выжигает рассудок, гравитация притягивает. Белые кристаллы особых врагов дают +4 очка рассудка. Светлые зоны с крестом и «Якорь сознания» восстанавливают рассудок. Рассудок измеряется в очках (начальный максимум 100). При 70 очках слышен шёпот, при 50 появляются фантомы. Развейте их рывком. При 30 очках и ниже урон Ока Бездны, щупалец и мутационных эволюций +25%, появляются метки. Мутант с биооружием сохраняет скорость. Первое биоубийство во время перезарядки рывка сокращает её на 1 с. Без биооружия скорость −20%. При 31–70 очках смешанный арсенал (технологическое и биологическое оружие) получает +8% урона. Выбор стабилизации даёт обычному оружию +8% урона при рассудке выше 70. При 10 очках теряете 2 HP каждые 4 с. При нуле входящий урон +50%, преследователь исчезает при восстановлении рассудка. Иш-Ваал приходит в 4:10. Убейте его и доживите до 5:00. Каждый пятый уровень предлагает три мутации или стабилизацию: +25 рассудка, фоновая потеря −15% за выбор (макс. −30%). Страж и Хор оставляют контейнеры: подберите контейнер, чтобы выбрать один из трёх артефактов. Артефакты действуют до конца забега; проклятые имеют цену. События появляются прямо на палубе. Встаньте в светящийся круг и неподвижно удерживайтесь 1,5 с для активации. Бой не останавливается. Цена и награда указаны у объекта. До 4 видов оружия, до 5 уровней каждого. Эволюции активируются автоматически. Рецепты есть в паузе. За забег можно трижды перебросить обычные улучшения.</p><p>Дробовик и импульс отталкивают врагов, дуговой разряд оглушает. Босс невосприимчив к контролю. Рывок защищает от урона, базовая перезарядка — 3 секунды. Страж появляется с '+fmt(MINI_TIMES.warden)+', Хор с '+fmt(MINI_TIMES.choir)+' после победы над Стражем. У Иш-Ваала три фазы; после атаки открывается ядро, урон по нему выше. На реакторе выберите один из четырёх режимов питания. Переходы между отсеками — через подписанные шлюзы. Постойте на светящейся площадке 0,75 с для активации станции; каждая используется один раз. Враги преследуют вас при переходе, а во время боя с боссом шлюзы блокируются. Паразит выжигает рассудок в бирюзовом круге. Панцирник фиксирует направление тарана, затем стоит две секунды: рывком обходите его и бейте в спину с бонусом к урону. У Шепчущего сплошная фиолетовая метка настоящая, тусклые призрачные — обман. Носитель выпускает мелких паразитов при смерти. Глушитель появляется раньше, с 0:55, в том числе рядом с мини-боссами. Он заряжает фиолетовое кольцо: выйдите из него, укройтесь за стеной или прервите заряд оглушением. Попадание замедляет на 35% и наносит урон. Перед рывком таранщик пригибается и оставляет след когтей на пути атаки. Плюющийся враг заряжает сгусток кислоты, его траекторию отмечают брызги. Светящиеся трещины на полу предупреждают об ударе Бездны.</p>');btn('Назад',()=>back(from))}
 function save(){gameAudio.update(settings);try{localStorage.setItem('eh-settings',JSON.stringify(settings))}catch{}}
 function options(from){returnMode=from;mode='settings';visibleGame(false);html('<h2>Настройки</h2>');for(const [k,label] of [['master','Общая громкость'],['music','Музыка'],['effects','Звуковые эффекты']]){const l=document.createElement('label');l.className='setting';l.innerHTML='<span>'+label+'<b>'+settings[k]+'%</b></span><input type="range" min="0" max="100" step="1" value="'+settings[k]+'">';l.querySelector('input').oninput=e=>{settings[k]=+e.target.value;l.querySelector('b').textContent=settings[k]+'%';save()};panel.append(l)}
@@ -727,18 +727,34 @@ function drawMind(g){
   ctx.fillText('РАССУДОК +  '+Math.ceil(pool.until-g.t)+' с',0,-53);ctx.restore()
  }
  for(const q of g.hunter?[...g.ghosts,g.hunter]:g.ghosts){
-  const hunter=q===g.hunter;
-  ctx.save();ctx.translate(q.x,q.y);ctx.scale(hunter?1.55:1,hunter?1.55:1);
-  ctx.globalAlpha=hunter?1:.68;
-  ctx.fillStyle=hunter?'#061a16':'#16332c';ctx.strokeStyle=hunter?'#ffbc7f':'#c7ffe6';ctx.lineWidth=2;
-  ctx.beginPath();ctx.arc(0,0,14,Math.PI,2*Math.PI);
-  for(let i=14;i>=-14;i-=4)ctx.lineTo(i,14+Math.sin(g.t*7+i)*6);
-  ctx.closePath();ctx.fill();ctx.stroke();
-  rect(-9,-4,18,7,hunter?'#ffc886':'#ddffeb');rect(-2,-5,4,9,'#210f27');
-  if(hunter){rect(-13,-18,4,11,'#ffbc7f');rect(9,-18,4,11,'#ffbc7f')}
-  ctx.restore()
+  drawMindGhost(ctx,q.x,q.y,g.t,q===g.hunter);
  }
  ctx.restore()
+}
+function drawMindGhost(pen,x,y,t,hunter){
+ pen.save();
+ pen.translate(x,y);
+ if(hunter)pen.scale(1.55,1.55);
+ pen.globalAlpha=hunter?1:.68;
+ pen.fillStyle=hunter?'#061a16':'#16332c';
+ pen.strokeStyle=hunter?'#ffbc7f':'#c7ffe6';
+ pen.lineWidth=2;
+ pen.beginPath();
+ pen.arc(0,0,14,Math.PI,2*Math.PI);
+ for(let i=14;i>=-14;i-=4)pen.lineTo(i,14+Math.sin(t*7+i)*6);
+ pen.closePath();
+ pen.fill();
+ pen.stroke();
+ pen.fillStyle=hunter?'#ffc886':'#ddffeb';
+ pen.fillRect(-9,-4,18,7);
+ pen.fillStyle='#210f27';
+ pen.fillRect(-2,-5,4,9);
+ if(hunter){
+  pen.fillStyle='#ffbc7f';
+  pen.fillRect(-13,-18,4,11);
+  pen.fillRect(9,-18,4,11);
+ }
+ pen.restore();
 }
 function drawWhispers(g){
  if(sanityPoints(g)>70||settings.quality==='low')return;

@@ -15,8 +15,8 @@ const fieldGuide={
   {id:'warden',name:'Страж',sprite:'mini00',detail:'Мини-босс с ударом по кругу и лучом. После победы открывает Медблок и Грузовой отсек.',advice:'Запомните границы круга и луча. После атаки используйте окно уязвимости.'},
   {id:'choir',name:'Хор',sprite:'mini10',detail:'Мини-босс с метками под игроком и веером снарядов. После победы открывает Реактор.',advice:'Меняйте направление перед срабатыванием меток и проходите между снарядами.'},
   {id:'elder',name:'Иш-Ваал',sprite:'run32',detail:'Финальный босс обычного забега. Сменяет три фазы и открывает уязвимое ядро после атак.',advice:'Сохраняйте рывок для сложных связок и используйте паузы между атаками.'},
-  {id:'phantom',name:'Фантом',diagram:'phantom',detail:'Появляется при рассудке 50 и ниже, проходит сквозь переборки и наносит урон при контакте.',advice:'Уклонитесь или развейте его рывком.'},
-  {id:'hunter',name:'Охотник',diagram:'hunter',detail:'Появляется при нулевом рассудке и преследует сквозь стены.',advice:'Восстановите хотя бы немного рассудка, чтобы он исчез.'},
+  {id:'phantom',name:'Фантом',detail:'Появляется при рассудке 50 и ниже, проходит сквозь переборки и наносит урон при контакте.',advice:'Уклонитесь или развейте его рывком.'},
+  {id:'hunter',name:'Охотник',detail:'Появляется при нулевом рассудке и преследует сквозь стены.',advice:'Восстановите хотя бы немного рассудка, чтобы он исчез.'},
  ],
  events:[
   {id:'distress',detail:'Потратьте 12 рассудка и уничтожьте 5, 7 или 8 врагов за 20 секунд. Цель зависит от времени забега.',advice:'За выполнение получите 35 XP и до 10 HP.'},
@@ -88,7 +88,11 @@ function fieldGuideCard(entry,section){
   if(pen){
    pen.translate(96,72);
    if(section==='events')drawEncounterProp(pen,entry.id,.65);
-   else paintGuideHazard(pen,entry.diagram);
+   else if(entry.diagram)paintGuideHazard(pen,entry.diagram);
+   else{
+    pen.scale(2,2);
+    drawMindGhost(pen,0,0,.18,entry.id==='hunter');
+   }
   }
  }
  const title=document.createElement('h3');
@@ -124,8 +128,6 @@ function paintGuideSprite(portrait){
 }
 
 const guideHazardArt={
- phantom:{color:'#a5c7ba',glyph:'ghost'},
- hunter:{color:'#e799b2',glyph:'ghost'},
  rift:{color:'#75deb1',glyph:'crack'},
  gravity:{color:'#eab36b',glyph:'vortex'},
  voidMark:{color:'#bd88e5',glyph:'crack'},
@@ -139,16 +141,6 @@ function paintGuideHazard(pen,id){
  pen.strokeStyle=color;
  pen.fillStyle=color;
  pen.lineWidth=2;
- if(glyph==='ghost'){
-  pen.globalAlpha=.25;
-  pen.fillRect(-20,-40,40,69);
-  pen.fillRect(-26,-25,52,43);
-  pen.globalAlpha=1;
-  pen.fillRect(-12,-22,7,4);
-  pen.fillRect(6,-22,7,4);
-  for(let i=0;i<7;i++)pen.fillRect(i*7-24,20+(i%3)*5,4,13);
-  return;
- }
  pen.globalAlpha=.7;
  pen.beginPath();
  pen.ellipse(0,9,62,44,0,0,Math.PI*2);

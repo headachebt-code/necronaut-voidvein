@@ -26,19 +26,23 @@ run(`{
  globalThis.guideCards=Object.entries(fieldGuide).flatMap(([section,entries])=>entries.map(entry=>{
    const previous=paintings;
    const card=fieldGuideCard(entry,section);
-   return {title:card.children[1].textContent,painted:paintings>previous};
+   return {id:entry.id,title:card.children[1].textContent,painted:paintings>previous,stroke:pen.strokeStyle};
  }));
  for(const section of Object.keys(fieldGuide))openFieldGuide(section);
  runtime=undefined;
 }`);
 assert.equal(run('guideCards.length'),25);
 assert.equal(run('guideCards.every(card=>card.title&&card.painted)'),true);
+assert.equal(run('guideCards.find(card=>card.id==="phantom").stroke'),'#c7ffe6');
+assert.equal(run('guideCards.find(card=>card.id==="hunter").stroke'),'#ffbc7f');
 assert.equal(run('mode'),'fieldGuide');
 for(const filename of ['bestiary.js','bestiary.css']){
  assert.equal(fs.readFileSync('web/'+filename,'utf8'),fs.readFileSync('docs/'+filename,'utf8'));
  for(const directory of ['web','docs']){
-  assert.ok(fs.readFileSync(directory+'/index.html','utf8').includes(filename+'?v=190d18'));
-  assert.ok(fs.readFileSync(directory+'/sw.js','utf8').includes(filename+'?v=190d18'));
+  const html=fs.readFileSync(directory+'/index.html','utf8');
+  const resource=html.match(/bestiary\.(?:js|css)\?v=[^"]+/g)?.find(url=>url.startsWith(filename+'?'));
+  assert.ok(resource);
+  assert.ok(fs.readFileSync(directory+'/sw.js','utf8').includes(resource));
  }
 }
 for(const id of ['leech','shellback','whisperer','carrier']){
