@@ -8,6 +8,39 @@ vm.runInContext('const ranking={nick:"Test",playerId:"11111111-1111-1111-1111-11
 vm.runInContext(fs.readFileSync('web/ink.js','utf8'),env);
 vm.runInContext(fs.readFileSync('web/game.js','utf8'),env);
 const run=s=>vm.runInContext(s,env);
+vm.runInContext(fs.readFileSync('web/bestiary.js','utf8'),env);
+assert.equal(run('fieldGuide.events.map(x=>x.id).join()'),run('Object.keys(encounterDefs).join()'));
+for(const kind of ['grunt','fast','charger','spitter','leech','shellback','whisperer','carrier','jammer','brood','warden','choir','elder','phantom','hunter']){
+ assert.ok(run(`fieldGuide.enemies.some(entry=>entry.id===${JSON.stringify(kind)})`));
+}
+run(`{
+ let paintings=0;
+ const pen=new Proxy({}, { get:(obj,key)=>obj[key]??(()=>{paintings++}) });
+ document.createElement=()=>({
+   dataset:{},children:[],setAttribute(){},append(...children){this.children.push(...children)},
+   addEventListener(){},getContext:()=>pen
+ });
+ runtime={textures:{exists:()=>true,getFrame:()=>({
+   source:{image:{}},cutX:0,cutY:0,cutWidth:32,cutHeight:32
+ })},scale:{resize(){}}};
+ globalThis.guideCards=Object.entries(fieldGuide).flatMap(([section,entries])=>entries.map(entry=>{
+   const previous=paintings;
+   const card=fieldGuideCard(entry,section);
+   return {title:card.children[1].textContent,painted:paintings>previous};
+ }));
+ for(const section of Object.keys(fieldGuide))openFieldGuide(section);
+ runtime=undefined;
+}`);
+assert.equal(run('guideCards.length'),25);
+assert.equal(run('guideCards.every(card=>card.title&&card.painted)'),true);
+assert.equal(run('mode'),'fieldGuide');
+for(const filename of ['bestiary.js','bestiary.css']){
+ assert.equal(fs.readFileSync('web/'+filename,'utf8'),fs.readFileSync('docs/'+filename,'utf8'));
+ for(const directory of ['web','docs']){
+  assert.ok(fs.readFileSync(directory+'/index.html','utf8').includes(filename+'?v=190d18'));
+  assert.ok(fs.readFileSync(directory+'/sw.js','utf8').includes(filename+'?v=190d18'));
+ }
+}
 for(const id of ['leech','shellback','whisperer','carrier']){
  run('start();globalThis.e=enemy('+JSON.stringify(id)+')');
  assert.equal(run('e.kind'),id);assert.ok(run('e.hp>80&&!blocked(e.x,e.y,e.r)'))

@@ -57,7 +57,7 @@ let lastTap=null;function clearInput(){lastTap=null;$('dashMarker').hidden=true;
 function visibleGame(on){gameAudio.setScene(mode==='artifact'?'upgrade':mode);$('app').setAttribute('data-mode',mode);hud.hidden=!on;stick.hidden=true;$('xpHud').hidden=!on;$('sanityHud').hidden=!on;const dynamic=touch()&&settings.dashMode==='dynamic';$('dash').hidden=dynamic;$('dynamicDashStatus').hidden=!dynamic;overlay.hidden=mode==='playing';fit();}
 function btn(label,action,primary=false){const b=document.createElement('button');b.textContent=label;if(primary)b.className='primary';b.addEventListener('click',()=>{unlock();sfx('click');action()});panel.append(b);return b}
 function html(s){panel.innerHTML=s}
-function menu(){setDeck(0);panel.classList.remove('levelMenu');mode='menu';clearInput();game=null;$('app').style.setProperty('--infection','0');$('app').setAttribute('data-corruption','stable');visibleGame(false);html('<div class="menuMark"><div class="sector">СОБОР БЕЗДНЫ / СЕКТОР 07</div><h1 class="wordmark" aria-label="NECRONAUT: VOIDVEIN">NECRONAUT<span class="wordmarkSub">: VOIDVEIN</span></h1><p>Продержись пять минут на борту и убей Иш-Ваала.</p></div>');const form=document.createElement('div');form.className='nickForm';form.innerHTML='<label for="nickname">Никнейм</label><input id="nickname" maxlength="20" autocomplete="off" placeholder="Введите никнейм"><small>Рекорды сохраняются только в этом браузере.</small><div class="nickError" role="status"></div>';panel.append(form);const nick=form.querySelector('input');nick.value=ranking.nick;nick.oninput=()=>{if(ranking.valid(nick.value))ranking.save(nick.value);form.querySelector('.nickError').textContent=''};btn('Начать забег',()=>{if(!ranking.save(nick.value)){form.querySelector('.nickError').textContent='Никнейм: 2–20 букв, цифр, пробелов, дефисов или подчёркиваний.';nick.focus();return}start()},true);btn('Экспедиция · Чёрный ящик',()=>expeditionBrief(nick));btn('Локальный рейтинг',()=>leaderboard('menu'));btn('Управление' ,()=>controls('menu'));btn('Настройки',()=>options('menu'));window.necroShell?.mount(panel,true);panel.insertAdjacentHTML('beforeend','<div class="version">v0.19.0 DEV 1.7　·　PAGES</div>')}
+function menu(){setDeck(0);panel.classList.remove('levelMenu');mode='menu';clearInput();game=null;$('app').style.setProperty('--infection','0');$('app').setAttribute('data-corruption','stable');visibleGame(false);html('<div class="menuMark"><div class="sector">СОБОР БЕЗДНЫ / СЕКТОР 07</div><h1 class="wordmark" aria-label="NECRONAUT: VOIDVEIN">NECRONAUT<span class="wordmarkSub">: VOIDVEIN</span></h1><p>Продержись пять минут на борту и убей Иш-Ваала.</p></div>');const form=document.createElement('div');form.className='nickForm';form.innerHTML='<label for="nickname">Никнейм</label><input id="nickname" maxlength="20" autocomplete="off" placeholder="Введите никнейм"><small>Рекорды сохраняются только в этом браузере.</small><div class="nickError" role="status"></div>';panel.append(form);const nick=form.querySelector('input');nick.value=ranking.nick;nick.oninput=()=>{if(ranking.valid(nick.value))ranking.save(nick.value);form.querySelector('.nickError').textContent=''};btn('Начать забег',()=>{if(!ranking.save(nick.value)){form.querySelector('.nickError').textContent='Никнейм: 2–20 букв, цифр, пробелов, дефисов или подчёркиваний.';nick.focus();return}start()},true);btn('Экспедиция · Чёрный ящик',()=>expeditionBrief(nick));btn('Локальный рейтинг',()=>leaderboard('menu'));btn('Бестиарий',()=>openFieldGuide());btn('Управление' ,()=>controls('menu'));btn('Настройки',()=>options('menu'));window.necroShell?.mount(panel,true);panel.insertAdjacentHTML('beforeend','<div class="version">v0.19.0 DEV 1.8　·　PAGES</div>')}
 function controls(from){returnMode=from;mode='controls';visibleGame(false);html('<h2>Управление</h2>'+ (touch()?'<p>Коснитесь свободной области арены и тяните палец для перемещения. В динамическом режиме коснитесь арены ещё одним пальцем при удержании джойстика или дважды быстро коснитесь одной области. В фиксированном режиме нажмите кнопку «Рывок». Выбор режима находится в настройках.</p>':'<div class="keys">W A S D / ↑ ← ↓ →</div><p>Перемещение персонажа. Пробел или Shift — рывок. Esc — пауза.</p>')+'<p>Оружие автоматически атакует ближайшего противника в радиусе действия. Ручного прицеливания нет.</p><p>Уходите из круга до вспышки. Разлом выжигает рассудок, гравитация притягивает. Белые кристаллы особых врагов дают +4 очка рассудка. Светлые зоны с крестом и «Якорь сознания» восстанавливают рассудок. Рассудок измеряется в очках (начальный максимум 100). При 70 очках слышен шёпот, при 50 появляются фантомы. Развейте их рывком. При 30 очках и ниже урон Ока Бездны, щупалец и мутационных эволюций +25%, появляются метки. Мутант с биооружием сохраняет скорость. Первое биоубийство во время перезарядки рывка сокращает её на 1 с. Без биооружия скорость −20%. При 31–70 очках смешанный арсенал (технологическое и биологическое оружие) получает +8% урона. Выбор стабилизации даёт обычному оружию +8% урона при рассудке выше 70. При 10 очках теряете 2 HP каждые 4 с. При нуле входящий урон +50%, преследователь исчезает при восстановлении рассудка. Иш-Ваал приходит в 4:10. Убейте его и доживите до 5:00. Каждый пятый уровень предлагает три мутации или стабилизацию: +25 рассудка, фоновая потеря −15% за выбор (макс. −30%). Страж и Хор оставляют контейнеры: подберите контейнер, чтобы выбрать один из трёх артефактов. Артефакты действуют до конца забега; проклятые имеют цену. События появляются прямо на палубе. Встаньте в светящийся круг и неподвижно удерживайтесь 1,5 с для активации. Бой не останавливается. Цена и награда указаны у объекта. До 4 видов оружия, до 5 уровней каждого. Эволюции активируются автоматически. Рецепты есть в паузе. За забег можно трижды перебросить обычные улучшения.</p><p>Дробовик и импульс отталкивают врагов, дуговой разряд оглушает. Босс невосприимчив к контролю. Рывок защищает от урона, базовая перезарядка — 3 секунды. Страж появляется с '+fmt(MINI_TIMES.warden)+', Хор с '+fmt(MINI_TIMES.choir)+' после победы над Стражем. У Иш-Ваала три фазы; после атаки открывается ядро, урон по нему выше. На реакторе выберите один из четырёх режимов питания. Переходы между отсеками — через подписанные шлюзы. Постойте на светящейся площадке 0,75 с для активации станции; каждая используется один раз. Враги преследуют вас при переходе, а во время боя с боссом шлюзы блокируются. Паразит выжигает рассудок в бирюзовом круге. Панцирник фиксирует направление тарана, затем стоит две секунды: рывком обходите его и бейте в спину с бонусом к урону. У Шепчущего сплошная фиолетовая метка настоящая, тусклые призрачные — обман. Носитель выпускает мелких паразитов при смерти. Глушитель появляется раньше, с 0:55, в том числе рядом с мини-боссами. Он заряжает фиолетовое кольцо: выйдите из него, укройтесь за стеной или прервите заряд оглушением. Попадание замедляет на 35% и наносит урон. Перед рывком таранщик пригибается и оставляет след когтей на пути атаки. Плюющийся враг заряжает сгусток кислоты, его траекторию отмечают брызги. Светящиеся трещины на полу предупреждают об ударе Бездны.</p>');btn('Назад',()=>back(from))}
 function save(){gameAudio.update(settings);try{localStorage.setItem('eh-settings',JSON.stringify(settings))}catch{}}
 function options(from){returnMode=from;mode='settings';visibleGame(false);html('<h2>Настройки</h2>');for(const [k,label] of [['master','Общая громкость'],['music','Музыка'],['effects','Звуковые эффекты']]){const l=document.createElement('label');l.className='setting';l.innerHTML='<span>'+label+'<b>'+settings[k]+'%</b></span><input type="range" min="0" max="100" step="1" value="'+settings[k]+'">';l.querySelector('input').oninput=e=>{settings[k]=+e.target.value;l.querySelector('b').textContent=settings[k]+'%';save()};panel.append(l)}
@@ -206,7 +206,7 @@ function renderScoreSave(record){
  retry.onclick=send;send()
 }
 function leaderboard(from){mode='leaderboard';visibleGame(false);html('<h2>Локальный рейтинг</h2><p>Лучшие результаты на этом устройстве. Очки = устранения × 100 + секунды выживания + 1000 за победу.</p>');const table=document.createElement('div');table.className='leaderTable';panel.append(table);async function show(){table.textContent='Загрузка…';try{const rows=await ranking.get();table.replaceChildren();if(!rows.length){table.textContent='Пока нет рекордов. Станьте первым!';return}const head=document.createElement('div');head.className='leaderRow header';for(const label of ['№','Ник','Очки','Время']){const d=document.createElement('span');d.textContent=label;head.append(d)}table.append(head);rows.forEach((e,i)=>{const row=document.createElement('div');row.className='leaderRow';for(const v of [i+1,e.nickname,e.score,fmt(e.seconds)]){const d=document.createElement('span');d.textContent=String(v);row.append(d)}table.append(row)})}catch{table.textContent='Таблица временно недоступна.'}}btn('Обновить',show);btn('Назад',()=>{if(from==='result'&&game?.resultRecord){showResult()}else menu()});show()}
-$('pause').onclick=pause;addEventListener('keydown',e=>{if((mode==='playing'||mode==='paused')&&['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' ','Escape'].includes(e.key))e.preventDefault();if(e.key==='Escape'&&!e.repeat){if(mode==='playing')pause();else if(mode==='paused')resume();else if(mode==='controls'||mode==='settings')back(returnMode);return}keys.add(e.code);if(mode==='playing'&&!e.repeat&&(e.code==='Space'||e.code==='ShiftLeft'||e.code==='ShiftRight')){e.preventDefault();triggerDash()}});addEventListener('keyup',e=>keys.delete(e.code));addEventListener('blur',()=>{if(mode==='playing')pause();clearInput()});document.addEventListener('visibilitychange',()=>{if(document.hidden&&mode==='playing')pause();gameAudio.visible(document.hidden)});
+$('pause').onclick=pause;addEventListener('keydown',e=>{if((mode==='playing'||mode==='paused')&&['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' ','Escape'].includes(e.key))e.preventDefault();if(e.key==='Escape'&&!e.repeat){if(mode==='playing')pause();else if(mode==='paused')resume();else if(mode==='controls'||mode==='settings')back(returnMode);else if(mode==='fieldGuide')menu();return}keys.add(e.code);if(mode==='playing'&&!e.repeat&&(e.code==='Space'||e.code==='ShiftLeft'||e.code==='ShiftRight')){e.preventDefault();triggerDash()}});addEventListener('keyup',e=>keys.delete(e.code));addEventListener('blur',()=>{if(mode==='playing')pause();clearInput()});document.addEventListener('visibilitychange',()=>{if(document.hidden&&mode==='playing')pause();gameAudio.visible(document.hidden)});
 function inputDir(){return {x:(keys.has('KeyD')||keys.has('ArrowRight')?1:0)-(keys.has('KeyA')||keys.has('ArrowLeft')?1:0)+joy.x,y:(keys.has('KeyS')||keys.has('ArrowDown')?1:0)-(keys.has('KeyW')||keys.has('ArrowUp')?1:0)+joy.y}}
 function triggerDash(){if(mode!=='playing'||!game||game.dashCd>0)return false;let g=game,dir=inputDir(),m=Math.hypot(dir.x,dir.y);g.dashDir=m>.1?{x:dir.x/m,y:dir.y/m}:{...g.moveDir};g.dashCd=hasArtifact(g,"dashCoil")?2.5:3;g.mutantDashRefunded=false;g.dashLeft=.18;g.dashAt=g.t;g.dashEnd=g.t+.18;g.dashActive=true;sfx('dash');updateHud();return true}
 $('dash').addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'){e.preventDefault();triggerDash()}});
@@ -1449,22 +1449,25 @@ function drawArtifactContainers(g){
   ctx.restore()
  }
 }
-function drawEncounterObject(g){
- const q=g.encounters?.pending;if(!q||q.deck!==layoutIndex)return;
- const d=encounterDefs[q.id],pulse=.5+.5*Math.sin(g.t*7),c=d.color;
- ctx.save();ctx.translate(q.x,q.y-28);
+function drawEncounterProp(ctx,id,pulse){
+ const c=encounterDefs[id].color;
+ const rect=(x,y,w,h,color)=>{
+  ctx.fillStyle=color;
+  ctx.fillRect(Math.round(x),Math.round(y),w,h);
+ };
+ ctx.save();
  // Each prop has a distinct silhouette and light pattern, not just a different color.
  ctx.fillStyle='#080e11cc';ctx.beginPath();ctx.ellipse(0,18,32,13,0,0,7);ctx.fill();
- if(q.id==='distress'){
+ if(id==='distress'){
   rect(-23,-18,46,38,'#182a31');rect(-19,-22,38,38,'#3e5660');rect(-17,-17,34,26,'#14252b');
   rect(-14,-14,28,15,'#0b171e');rect(-11,-11,22,9,'#367c8f');rect(-8,-8,16,3,c);
   rect(-3,-40,6,17,'#94aeb2');rect(-7,-43,14,5,c);rect(-23,10,12,8,'#788f94');rect(11,10,12,8,'#788f94');
   ctx.globalAlpha=.35+.4*pulse;ctx.strokeStyle=c;ctx.lineWidth=2;for(const r of [14,23,32]){ctx.beginPath();ctx.arc(0,-39,r,Math.PI*1.2,Math.PI*1.8);ctx.stroke()}ctx.globalAlpha=1
- }else if(q.id==='altar'){
+ }else if(id==='altar'){
   rect(-28,10,56,12,'#171421');rect(-22,5,44,12,'#57445e');rect(-12,-22,24,35,'#38273f');rect(-4,-18,8,23,c);
   ctx.fillStyle='#211b2c';ctx.beginPath();ctx.moveTo(0,-47);ctx.lineTo(22,-22);ctx.lineTo(0,2);ctx.lineTo(-22,-22);ctx.closePath();ctx.fill();ctx.strokeStyle=c;ctx.lineWidth=2;ctx.stroke();
   ctx.globalAlpha=.45+.5*pulse;ctx.fillStyle=c;ctx.beginPath();ctx.moveTo(0,-40);ctx.lineTo(10,-22);ctx.lineTo(0,-5);ctx.lineTo(-10,-22);ctx.closePath();ctx.fill();ctx.globalAlpha=1
- }else if(q.id==='cache'){
+ }else if(id==='cache'){
   rect(-32,-16,64,38,'#161e20');rect(-29,-20,58,36,'#6f5e40');rect(-25,-15,50,28,'#3b3e36');rect(-26,-19,52,12,'#9c8357');
   for(const x of [-24,19]){rect(x,-18,5,31,'#c2aa76');rect(x+1,-11,3,20,'#201f18')}
   rect(-9,-7,18,15,'#111d20');rect(-4,-4,8,8,c);rect(-30,15,60,4,'#222729');
@@ -1475,6 +1478,14 @@ function drawEncounterObject(g){
   for(const side of [-1,1]){rect(side*23-4,-20,8,30,'#81716b');rect(side*30-4,-7,8,19,'#4b4140');rect(side*30-2,-3,4,8,c)}
   ctx.strokeStyle=c;ctx.lineWidth=2;ctx.globalAlpha=.4+.5*pulse;ctx.beginPath();ctx.moveTo(-10,-22);ctx.lineTo(5,-12);ctx.lineTo(-3,-2);ctx.lineTo(12,8);ctx.stroke();ctx.globalAlpha=1
  }
+ ctx.restore();
+}
+function drawEncounterObject(g){
+ const q=g.encounters?.pending;if(!q||q.deck!==layoutIndex)return;
+ const d=encounterDefs[q.id];
+ ctx.save();
+ ctx.translate(q.x,q.y-28);
+ drawEncounterProp(ctx,q.id,.5+.5*Math.sin(g.t*7));
  ctx.restore();
  // World labels are rendered above actors, readable at the existing minimum zoom.
  const lines=[d.name+' · '+Math.max(0,Math.ceil(q.until-g.t))+' с'];
@@ -1488,7 +1499,7 @@ function drawEncounterObject(g){
  }
  const h=font+5;let y=q.y-83-(rows.length-1)*h;
  for(const {text,i} of rows){ctx.font=(i===0?'bold ':'')+font+'px monospace';const w=ctx.measureText(text).width;
-  ctx.fillStyle='#101818e8';ctx.fillRect(q.x-w/2-6,y-h/2,w+12,h);ctx.fillStyle=i===0?c:i===1?'#f2b99b':'#e5e2d2';ctx.fillText(text,q.x,y);y+=h
+  ctx.fillStyle='#101818e8';ctx.fillRect(q.x-w/2-6,y-h/2,w+12,h);ctx.fillStyle=i===0?d.color:i===1?'#f2b99b':'#e5e2d2';ctx.fillText(text,q.x,y);y+=h
  }ctx.restore()
 }
 function drawExpeditionTarget(g){

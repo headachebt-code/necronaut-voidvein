@@ -117,6 +117,7 @@ class Ship extends Phaser.Scene {
   inkArt.atlas=true;
   inkArt.hero=this.textures.get('walk30').getSourceImage();
   inkArt.boss=this.textures.get('run32').getSourceImage();
+  refreshGuideSprites();
   this.layer(-10,()=>{this.floor()});
   this.layer(-5,()=>{if(game)drawGround()});
   this.layer(H+20,()=>{if(game)this.air()});
