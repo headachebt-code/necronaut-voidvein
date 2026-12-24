@@ -11,7 +11,26 @@ const run=s=>vm.runInContext(s,env);
 
 run('start();updateHud()');
 assert.equal(run("$('activeBuild').textContent"),'');
-run('game.stabilizations=1;updateHud()');
+
+run('setSanity(game,30)');
+assert.equal(run('sanityMoveFactor(game)'),.8);
+run('game.abyss=1');
+assert.equal(run('sanityMoveFactor(game)'),1);
+const killWith=kind=>run(`damageEnemy({hp:1,x:800,y:580},20,${JSON.stringify(kind)})`);
+assert.equal(run('triggerDash()'),true);
+killWith('rifle');
+assert.equal(run('game.dashCd'),3);
+killWith('abyss');
+assert.equal(run('game.dashCd'),2);
+killWith('abyss');
+assert.equal(run('game.dashCd'),2);
+run('game.dashCd=0;takeArtifact(game,artifacts.find(a=>a.id==="dashCoil"));triggerDash();setSanity(game,31)');
+killWith('abyss');
+assert.equal(run('game.dashCd'),2.5);
+run('setSanity(game,30);game.dashCd=.25');
+killWith('abyss');
+assert.equal(run('game.dashCd'),0);
+run('start();game.stabilizations=1;updateHud()');
 assert.match(run("$('activeBuild').textContent"),/Некронавт.*\+8%/);
 run('game.abyss=1;setSanity(game,50);updateHud()');
 assert.match(run("$('activeBuild').textContent"),/Гибрид.*\+8%/);

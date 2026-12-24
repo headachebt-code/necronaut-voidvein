@@ -19,7 +19,7 @@
 - Repo: https://github.com/headspacee-game/necronaut-voidvein (публичный по решению владельца).
 - Играть: https://headspacee-game.github.io/necronaut-voidvein/
 - Pages: ветка main, папка /docs, HTTPS; успешный deploy: https://github.com/headspacee-game/necronaut-voidvein/actions/runs/51160310381.
-- Версия интерфейса: v0.19.0 DEV 1.6. package.json и серверный leaderboard build: 0.19.0-dev.1 (не считать расхождение дефектом автоматически; версия сезона — отдельный контракт).
+- Версия интерфейса: v0.19.0 DEV 1.7. package.json и серверный leaderboard build: 0.19.0-dev.1 (не считать расхождение дефектом автоматически; версия сезона — отдельный контракт).
 - Релиз с main: https://github.com/headspacee-game/necronaut-voidvein/releases/tag/v0.19.0-dev.1.2-pages (предрелиз; коммит 8499bdf6b49b85b0330584b4c9de28aeca9ce5df).
 - Исходный предрелиз: v0.19.0-dev.1.2, d13837a0be52fb368a98d833d6c18d90e27539ab, в истории main.
 - main была fast-forward обновлена из feature/v019-sanity-builds; добавлена статическая папка docs. Историческая gh-pages сохранена, но больше не источник публикации. develop и feature-ветки могут отставать. Проверить свежий git log/branch перед началом, не полагаться на старые SHA как вершину навсегда.
