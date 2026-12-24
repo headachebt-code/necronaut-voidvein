@@ -1,16 +1,16 @@
 'use strict';
 // Only the primary game's own assets are cached. Live rankings and archived versions are never intercepted.
-const CACHE='necronaut-pages-190d2-icons';
+const CACHE='necronaut-pages-190d14';
 const FILES=['./','./manifest.webmanifest','./icon-192.png','./icon-512.png','./icon-maskable.png','./apple-touch-icon.png','./apple-touch-icon-167.png','./apple-touch-icon-152.png','./favicon-32.png',
  './style.css?v=190d1compact','./rewards.css?v=190d1compact','./audio.js?v=190d1compact','./leaderboard.js?v=190d1compact','./ink.js?v=190d1compact','./phaser.js',
- './game.js?v=190d1compact','./room.js?v=190d1compact','./hero.js?v=190d1compact','./fx.js?v=190d1compact','./ship.js?v=190d1compact','./app-shell.js?v=190d1compact',
+ './game.js?v=190d14','./room.js?v=190d1compact','./hero.js?v=190d1compact','./fx.js?v=190d1compact','./ship.js?v=190d1compact','./app-shell.js?v=190d1compact',
  './walk.webp','./jammer.webp','./mutant.webp','./motion.webp','./bestiary.webp','./machinery.webp','./sections.webp','./miniboss.webp','./centerpieces.webp'];
 const paths=new Set(FILES.map(p=>new URL(p,self.registration.scope).pathname));
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES))));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('necronaut-pages-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{
  const u=new URL(e.request.url);
- if(e.request.method!=='GET'||u.origin!==self.registration.scope||!paths.has(u.pathname))return;
+ if(e.request.method!=='GET'||u.origin!==self.location.origin||!paths.has(u.pathname))return;
  // Always fetch current versions while online. Cache only successful shell responses.
  e.respondWith((async()=>{
   const c=await caches.open(CACHE);
