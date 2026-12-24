@@ -57,7 +57,7 @@ let lastTap=null;function clearInput(){lastTap=null;$('dashMarker').hidden=true;
 function visibleGame(on){gameAudio.setScene(mode==='artifact'?'upgrade':mode);$('app').setAttribute('data-mode',mode);hud.hidden=!on;stick.hidden=true;$('xpHud').hidden=!on;$('sanityHud').hidden=!on;const dynamic=touch()&&settings.dashMode==='dynamic';$('dash').hidden=dynamic;$('dynamicDashStatus').hidden=!dynamic;overlay.hidden=mode==='playing';fit();}
 function btn(label,action,primary=false){const b=document.createElement('button');b.textContent=label;if(primary)b.className='primary';b.addEventListener('click',()=>{unlock();sfx('click');action()});panel.append(b);return b}
 function html(s){panel.innerHTML=s}
-function menu(){setDeck(0);panel.classList.remove('levelMenu');mode='menu';clearInput();game=null;$('app').style.setProperty('--infection','0');$('app').setAttribute('data-corruption','stable');visibleGame(false);html('<div class="menuMark"><div class="sector">СОБОР БЕЗДНЫ / СЕКТОР 07</div><h1 class="wordmark" aria-label="NECRONAUT: VOIDVEIN">NECRONAUT<span class="wordmarkSub">: VOIDVEIN</span></h1><p>Продержись пять минут на борту и убей Иш-Ваала.</p></div>');const form=document.createElement('div');form.className='nickForm';form.innerHTML='<label for="nickname">Никнейм</label><input id="nickname" maxlength="20" autocomplete="off" placeholder="Введите никнейм"><small>Будет виден в общей таблице рекордов.</small><div class="nickError" role="status"></div>';panel.append(form);const nick=form.querySelector('input');nick.value=ranking.nick;nick.oninput=()=>{if(ranking.valid(nick.value))ranking.save(nick.value);form.querySelector('.nickError').textContent=''};btn('Начать забег',()=>{if(!ranking.save(nick.value)){form.querySelector('.nickError').textContent='Никнейм: 2–20 букв, цифр, пробелов, дефисов или подчёркиваний.';nick.focus();return}start()},true);btn('Экспедиция · Чёрный ящик',()=>expeditionBrief(nick));btn('Таблица лидеров',()=>leaderboard('menu'));btn('Управление' ,()=>controls('menu'));btn('Настройки',()=>options('menu'));window.necroShell?.mount(panel,true);panel.insertAdjacentHTML('beforeend','<div class="version">v0.19.0 DEV 1.5　·　СЕКТОР 07</div>')}
+function menu(){setDeck(0);panel.classList.remove('levelMenu');mode='menu';clearInput();game=null;$('app').style.setProperty('--infection','0');$('app').setAttribute('data-corruption','stable');visibleGame(false);html('<div class="menuMark"><div class="sector">СОБОР БЕЗДНЫ / СЕКТОР 07</div><h1 class="wordmark" aria-label="NECRONAUT: VOIDVEIN">NECRONAUT<span class="wordmarkSub">: VOIDVEIN</span></h1><p>Продержись пять минут на борту и убей Иш-Ваала.</p></div>');const form=document.createElement('div');form.className='nickForm';form.innerHTML='<label for="nickname">Никнейм</label><input id="nickname" maxlength="20" autocomplete="off" placeholder="Введите никнейм"><small>Будет виден в общей таблице рекордов.</small><div class="nickError" role="status"></div>';panel.append(form);const nick=form.querySelector('input');nick.value=ranking.nick;nick.oninput=()=>{if(ranking.valid(nick.value))ranking.save(nick.value);form.querySelector('.nickError').textContent=''};btn('Начать забег',()=>{if(!ranking.save(nick.value)){form.querySelector('.nickError').textContent='Никнейм: 2–20 букв, цифр, пробелов, дефисов или подчёркиваний.';nick.focus();return}start()},true);btn('Экспедиция · Чёрный ящик',()=>expeditionBrief(nick));btn('Таблица лидеров',()=>leaderboard('menu'));btn('Управление' ,()=>controls('menu'));btn('Настройки',()=>options('menu'));window.necroShell?.mount(panel,true);panel.insertAdjacentHTML('beforeend','<div class="version">v0.19.0 DEV 1.6　·　СЕКТОР 07</div>')}
 function controls(from){returnMode=from;mode='controls';visibleGame(false);html('<h2>Управление</h2>'+ (touch()?'<p>Коснитесь свободной области арены и тяните палец для перемещения. В динамическом режиме коснитесь арены ещё одним пальцем при удержании джойстика или дважды быстро коснитесь одной области. В фиксированном режиме нажмите кнопку «Рывок». Выбор режима находится в настройках.</p>':'<div class="keys">W A S D / ↑ ← ↓ →</div><p>Перемещение персонажа. Пробел или Shift — рывок. Esc — пауза.</p>')+'<p>Оружие автоматически атакует ближайшего противника в радиусе действия. Ручного прицеливания нет.</p><p>Уходите из круга до вспышки. Разлом выжигает рассудок, гравитация притягивает. Белые кристаллы особых врагов дают +4 очка рассудка. Светлые зоны с крестом и «Якорь сознания» восстанавливают рассудок. Рассудок измеряется в очках (начальный максимум 100). При 70 очках слышен шёпот, при 50 появляются фантомы. Развейте их рывком. При 30 очках и ниже урон Ока Бездны, щупалец и мутационных эволюций +25%, скорость −20%, появляются метки. При 31–70 очках смешанный арсенал (технологическое и биологическое оружие) получает +8% урона. Выбор стабилизации даёт обычному оружию +8% урона при рассудке выше 70. При 10 очках теряете 2 HP каждые 4 с. При нуле входящий урон +50%, преследователь исчезает при восстановлении рассудка. Иш-Ваал приходит в 4:10. Убейте его и доживите до 5:00. Каждый пятый уровень предлагает три мутации или стабилизацию: +25 рассудка, фоновая потеря −15% за выбор (макс. −30%). Страж и Хор оставляют контейнеры: подберите контейнер, чтобы выбрать один из трёх артефактов. Артефакты действуют до конца забега; проклятые имеют цену. События появляются прямо на палубе. Встаньте в светящийся круг и неподвижно удерживайтесь 1,5 с для активации. Бой не останавливается. Цена и награда указаны у объекта. До 4 видов оружия, до 5 уровней каждого. Эволюции активируются автоматически. Рецепты есть в паузе. За забег можно трижды перебросить обычные улучшения.</p><p>Дробовик и импульс отталкивают врагов, дуговой разряд оглушает. Босс невосприимчив к контролю. Рывок защищает от урона, базовая перезарядка — 3 секунды. Страж появляется с '+fmt(MINI_TIMES.warden)+', Хор с '+fmt(MINI_TIMES.choir)+' после победы над Стражем. У Иш-Ваала три фазы; после атаки открывается ядро, урон по нему выше. На реакторе выберите один из четырёх режимов питания. Переходы между отсеками — через подписанные шлюзы. Постойте на светящейся площадке 0,75 с для активации станции; каждая используется один раз. Враги преследуют вас при переходе, а во время боя с боссом шлюзы блокируются. Паразит выжигает рассудок в бирюзовом круге. Панцирник фиксирует направление тарана, затем стоит две секунды: рывком обходите его и бейте в спину с бонусом к урону. У Шепчущего сплошная фиолетовая метка настоящая, тусклые призрачные — обман. Носитель выпускает мелких паразитов при смерти. Глушитель появляется раньше, с 0:55, в том числе рядом с мини-боссами. Он заряжает фиолетовое кольцо: выйдите из него, укройтесь за стеной или прервите заряд оглушением. Попадание замедляет на 35% и наносит урон. Перед рывком таранщик пригибается и оставляет след когтей на пути атаки. Плюющийся враг заряжает сгусток кислоты, его траекторию отмечают брызги. Светящиеся трещины на полу предупреждают об ударе Бездны.</p>');btn('Назад',()=>back(from))}
 function save(){gameAudio.update(settings);try{localStorage.setItem('eh-settings',JSON.stringify(settings))}catch{}}
 function options(from){returnMode=from;mode='settings';visibleGame(false);html('<h2>Настройки</h2>');for(const [k,label] of [['master','Общая громкость'],['music','Музыка'],['effects','Звуковые эффекты']]){const l=document.createElement('label');l.className='setting';l.innerHTML='<span>'+label+'<b>'+settings[k]+'%</b></span><input type="range" min="0" max="100" step="1" value="'+settings[k]+'">';l.querySelector('input').oninput=e=>{settings[k]=+e.target.value;l.querySelector('b').textContent=settings[k]+'%';save()};panel.append(l)}
@@ -74,7 +74,7 @@ const EXPEDITION_HOLD=2;
 const expeditionSites={
  log:{deck:3,x:1240,y:460,label:'Чёрный ящик'},
  samples:{deck:1,x:420,y:640,label:'Данные о заражении'},
- exit:{deck:0,x:768,y:760,label:'Эвакуация'}
+ exit:{deck:0,x:768,y:760,label:'Эвакуация',radius:105,duration:16,samplesDuration:9}
 };
 function expeditionBrief(nick){
  if(!ranking.save(nick.value)){
@@ -84,7 +84,7 @@ function expeditionBrief(nick){
  }
  mode='briefing';
  visibleGame(false);
- html('<h2>Чёрный ящик</h2><p>Заберите журнал в грузовом отсеке и вернитесь к эвакуационной площадке. На операцию даётся 5 минут.</p><p>По пути можно забрать данные о заражении из медблока. Результат экспедиции показывается после эвакуации.</p>');
+ html('<h2>Чёрный ящик</h2><p>Убейте Стража, заберите журнал из грузового отсека и удержите эвакуационную площадку. На операцию даётся 5 минут.</p><p>Маяк поднимает тревогу. Данные из медблока содержат коды допуска, которые сокращают эвакуацию с 16 до 9 секунд.</p>');
  btn('Начать экспедицию',startExpedition,true);
  btn('Назад',menu);
 }
@@ -98,25 +98,44 @@ function expeditionTarget(g){
  if(!mission.samples&&layoutIndex===expeditionSites.samples.deck)return expeditionSites.samples;
  return expeditionSites.exit;
 }
+function expeditionDuration(g,target){
+ if(target!==expeditionSites.exit)return EXPEDITION_HOLD;
+ return g.expedition.samples?target.samplesDuration:target.duration;
+}
+function expeditionAlarm(g){
+ return g.expedition?.alarm&&layoutIndex===expeditionSites.exit.deck;
+}
 function expeditionStatus(g){
  const target=expeditionTarget(g);
  if(!target)return '';
+ if(!g.defeatedMinis?.warden)return 'Одолейте Стража, чтобы открыть грузовой отсек';
  if(layoutIndex!==target.deck){
   if(!g.expedition.log)return 'Чёрный ящик → Грузовой отсек';
-  const optional=g.expedition.samples?'':' · Медблок по пути — необязательно';
+  const optional=g.expedition.samples?'':' · Коды допуска в медблоке';
   return 'Эвакуация → Центральный отсек'+optional;
+ }
+ if(target===expeditionSites.exit){
+  const remaining=Math.ceil(expeditionDuration(g,target)-g.expedition.hold);
+  return g.expedition.alarm?'Тревога · удерживайте зону ещё '+remaining+' с':'Войдите в зону эвакуации · '+remaining+' с';
  }
  if(g.expedition.hold>0)return target.label+' · '+(100*Math.min(1,g.expedition.hold/EXPEDITION_HOLD)).toFixed(0)+'%';
  return target.label+' · стойте в круге 2 с';
 }
 function stepExpedition(g,dt){
  const target=expeditionTarget(g);
- if(!target||layoutIndex!==target.deck||g.moving||g.dashActive||dist(g.p,target)>EXPEDITION_RADIUS){
+ const extracting=target===expeditionSites.exit;
+ if(!target||!g.defeatedMinis?.warden||layoutIndex!==target.deck||
+    (!extracting&&(g.moving||g.dashActive))||dist(g.p,target)>(target.radius??EXPEDITION_RADIUS)){
   if(g.expedition)g.expedition.hold=0;
   return;
  }
+ if(extracting&&!g.expedition.alarm){
+  g.expedition.alarm=true;
+  g.spawn=Math.min(g.spawn,.25);
+  sfx('warning');
+ }
  g.expedition.hold+=dt;
- if(g.expedition.hold<EXPEDITION_HOLD)return;
+ if(g.expedition.hold<expeditionDuration(g,target))return;
  g.expedition.hold=0;
  if(target===expeditionSites.exit){
   finish(true);
@@ -220,7 +239,7 @@ function deckState(g,id){
  return g.deckStates[id]??(g.deckStates[id]={pickups:[],used:false,nextEvent:0,disabledUntil:0});
 }
 const deckKey={1:'warden',2:'choir',3:'warden'};
-function deckUnlocked(g,id){return id===0||g.labShip||(g.expedition&&(id===1||id===3))||!!g.defeatedMinis?.[deckKey[id]]}
+function deckUnlocked(g,id){return id===0||g.labShip||!!g.defeatedMinis?.[deckKey[id]]}
 function deckRequirement(id){return deckKey[id]==='choir'?'Победи Хор':'Победи Стража'}
 function unlockDecks(g,e){
  if(!e.mini||g.defeatedMinis?.[e.kind])return;
@@ -1015,6 +1034,7 @@ function spawnLimit(g){
 }
 function spawnInterval(g){
  if(g.boss)return g.boss.hp<=0?3.2:g.boss.hp<=g.boss.max/2?5.6:7;
+ if(expeditionAlarm(g))return 1.25;
  return Math.max(2.05,3.35-g.t*.0054)
 }
 // Only one support enemy at a time; danger is telegraphed and avoidable.
@@ -1082,7 +1102,7 @@ function spawnWave(g,dt){
    if(jammer){
     const e=enemy('jammer');
     if(e){g.nextJammer=g.t+JAMMER.respawn;g.evoNotice={text:'Глушитель · выйди из кольца',until:g.t+3}}
-   }else enemy()
+   }else enemy(expeditionAlarm(g)&&!g.enemies.some(e=>e.hp>0&&e.kind==='charger')?'charger':undefined)
   }
   g.spawn=spawnInterval(g)
  }
@@ -1464,18 +1484,19 @@ function drawEncounterObject(g){
 }
 function drawExpeditionTarget(g){
  const target=expeditionTarget(g);
- if(!target||layoutIndex!==target.deck)return;
+ if(!target||!g.defeatedMinis?.warden||layoutIndex!==target.deck)return;
  const {x,y,label}=target;
+ const radius=target.radius??EXPEDITION_RADIUS;
  ctx.save();
  ctx.strokeStyle='#e2c285';
  ctx.lineWidth=2;
  ctx.beginPath();
- ctx.arc(x,y,EXPEDITION_RADIUS,0,Math.PI*2);
+ ctx.arc(x,y,radius,0,Math.PI*2);
  ctx.stroke();
  if(g.expedition.hold>0){
   ctx.lineWidth=5;
   ctx.beginPath();
-  ctx.arc(x,y,EXPEDITION_RADIUS,-Math.PI/2,-Math.PI/2+Math.PI*2*Math.min(1,g.expedition.hold/EXPEDITION_HOLD));
+  ctx.arc(x,y,radius,-Math.PI/2,-Math.PI/2+Math.PI*2*Math.min(1,g.expedition.hold/expeditionDuration(g,target)));
   ctx.stroke();
  }
  rect(x-12,y-8,24,16,'#382b2a');
@@ -1484,7 +1505,7 @@ function drawExpeditionTarget(g){
  ctx.font='bold 14px monospace';
  ctx.textAlign='center';
  ctx.fillStyle='#efdca8';
- ctx.fillText(label,x,y-EXPEDITION_RADIUS-9);
+ ctx.fillText(label,x,y-radius-9);
  ctx.restore();
 }
 function drawGround(){

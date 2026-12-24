@@ -11,9 +11,17 @@ const run=s=>vm.runInContext(s,env);
 const crossGate=index=>run(`game.t=Math.max(game.t,game.deckReady||0);game.moving=true;Object.assign(game.p,gates[${index}]);shipStep(game,0);game.moving=false`);
 for(const takeSamples of [false,true]){
  run('startExpedition();ranking.result={previous:true}');
- assert.equal(run('deckUnlocked(game,1)&&deckUnlocked(game,3)&&!deckUnlocked(game,2)'),true);
+ assert.equal(run('deckUnlocked(game,1)||deckUnlocked(game,3)||deckUnlocked(game,2)'),false);
  run('Object.assign(game.p,expeditionSites.exit);stepExpedition(game,2)');
  assert.equal(run('mode'),'playing');
+ run('game.t=60;spawnWave(game,0)');
+ crossGate(1);
+ assert.equal(run('layoutIndex'),0);
+ assert.equal(run('game.enemies.some(e=>e.kind==="warden")'),false);
+ run('game.t=70;spawnWave(game,0);globalThis.guard=game.enemies.find(e=>e.kind==="warden")');
+ assert.ok(run('Boolean(guard)'));
+ run('guard.hp=1;damageEnemy(guard,100)');
+ assert.equal(run('deckUnlocked(game,1)&&deckUnlocked(game,3)&&!deckUnlocked(game,2)'),true);
  crossGate(1);
  assert.equal(run('layoutIndex'),3);
  assert.ok(run('!blocked(expeditionSites.log.x,expeditionSites.log.y,R)&&nearestCell(expeditionSites.log,R,navField(game.p).d)>=0'));
@@ -34,7 +42,17 @@ for(const takeSamples of [false,true]){
   assert.equal(run('layoutIndex'),0);
  }
  assert.equal(run('game.expedition.samples'),takeSamples);
- run('Object.assign(game.p,expeditionSites.exit);stepExpedition(game,2)');
+ run('Object.assign(game.p,expeditionSites.exit);game.moving=true;stepExpedition(game,2)');
+ assert.equal(run('mode'),'playing');
+ assert.equal(run('game.expedition.hold'),2);
+ assert.equal(run('expeditionAlarm(game)&&game.spawn<=.25'),true);
+ assert.equal(run('spawnInterval(game)'),1.25);
+ run('game.p.y-=expeditionSites.exit.radius+1;stepExpedition(game,1)');
+ assert.equal(run('game.expedition.hold'),0);
+ const holdSeconds=takeSamples?9:16;
+ run(`Object.assign(game.p,expeditionSites.exit);stepExpedition(game,${holdSeconds-1})`);
+ assert.equal(run('mode'),'playing');
+ run('stepExpedition(game,1)');
  assert.equal(run('mode'),'result');
  assert.equal(run('game.resultRecord.won'),true);
  assert.equal(run('ranking.result.previous'),true);
